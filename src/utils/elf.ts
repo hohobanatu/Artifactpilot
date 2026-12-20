@@ -114,7 +114,7 @@ function glibcVersions(buffer: Uint8Array, sections: ElfSection[]): string[] {
   });
 }
 
-export function parseElf(buffer: Uint8Array): ElfInfo | null {
+function parseElfUnsafe(buffer: Uint8Array): ElfInfo | null {
   if (buffer.byteLength < 16 || buffer[0] !== 0x7f || buffer[1] !== 0x45 || buffer[2] !== 0x4c || buffer[3] !== 0x46) {
     return null;
   }
@@ -147,8 +147,8 @@ export function parseElf(buffer: Uint8Array): ElfInfo | null {
     return null;
   }
   const names = buffer.subarray(namesSection.offset, namesSection.offset + namesSection.size);
-  for (const section of sections) {
-    section.name = sectionName(buffer, names, u32(buffer, table.offset + sections.indexOf(section) * table.entrySize, littleEndian));
+  for (let index = 0; index < sections.length; index += 1) {
+    sections[index].name = sectionName(buffer, names, u32(buffer, table.offset + index * table.entrySize, littleEndian));
   }
   return {
     bits,
@@ -159,6 +159,14 @@ export function parseElf(buffer: Uint8Array): ElfInfo | null {
     sections,
     glibcVersions: glibcVersions(buffer, sections),
   };
+}
+
+export function parseElf(buffer: Uint8Array): ElfInfo | null {
+  try {
+    return parseElfUnsafe(buffer);
+  } catch {
+    return null;
+  }
 }
 
 export function glibcFloor(versions: string[]): string | undefined {

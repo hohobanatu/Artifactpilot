@@ -63,6 +63,10 @@ PASS cli cli:diff expected=0 actual=0
 PASS cli cli:diff-unchanged expected=true actual=true
 PASS cli cli:doctor-offline expected="not_used" actual="not_used"
 PASS cli cli:doctor-optional-tools expected=true actual=true
+PASS cli cli:sbom expected="CycloneDX" actual="CycloneDX"
+PASS cli cli:reproducible expected=true actual=true
+PASS cli cli:attestation-valid expected="passed" actual="passed"
+PASS cli cli:attestation-tampered expected="signature_verification_failed" actual="signature_verification_failed"
 PASS cli cli:bad-input expected=3 actual=3
 PASS cli cli:jsonl-duplicate expected=true actual=true
 PASS cli cli:summary-budget expected=true actual=true

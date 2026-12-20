@@ -14,7 +14,11 @@
 
 ## Execution boundary
 
-No real sandbox lifecycle is demonstrated in this repository. A trusted host must provide an executor, an explicit per-target/digest grant, bounded stages, cleanup, and observations. The included fake host tests orchestration only and never counts as real evidence. No host sudo, Docker socket exposure, arbitrary mounts, privileged containers, external uploads, or maintainer-script execution is provided.
+No real sandbox lifecycle is demonstrated in this repository. A trusted host must provide an executor, an explicit per-target/digest grant, bounded stages, cleanup, and observations. Execution policy fields are validated and passed to that executor, but CPU, memory, filesystem, process, and network isolation are not implemented by the in-process library. The included fake host tests orchestration only and never counts as real evidence. No host sudo, Docker socket exposure, arbitrary mounts, privileged containers, external uploads, or maintainer-script execution is provided.
+
+## Provenance and reproducibility
+
+DSSE verification supports Ed25519 keys and the in-toto Statement v1/SLSA provenance predicate allowlist. It does not verify every possible signer, builder, key-management, or predicate profile. A valid attestation is not a runtime PASS. `SOURCE_DATE_EPOCH` makes metadata reproducible; benchmark durations and RSS remain measured values and therefore are not bit-reproducible evidence.
 
 ## Reporting boundaries
 

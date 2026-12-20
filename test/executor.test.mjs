@@ -26,6 +26,14 @@ test('executor rejects a subject change between plan and run', async (t) => {
   await assert.rejects(runPlanSteps(verification, harness.executor, grant(verification, { verifySubject: () => false })), /Subject digest changed/);
 });
 
+test('executor policy denies actions and excessive resources', async (t) => {
+  const verification = await plan(t);
+  const harness = createFakeHost();
+  await assert.rejects(runPlanSteps(verification, harness.executor, grant(verification, { policy: { allowedActions: ['install'] } })), (error) => error.code === 'policy_denied');
+  await assert.rejects(runPlanSteps(verification, harness.executor, grant(verification, { policy: { maxBytes: 1 } })), (error) => error.code === 'policy_limit_exceeded');
+  await assert.rejects(runPlanSteps(verification, harness.executor, grant(verification, { policy: { network: 'allowed' } })), (error) => error.code === 'bad_policy');
+});
+
 test('fake executor produces bound observations and cleanup', async (t) => {
   const verification = await plan(t);
   const harness = createFakeHost();

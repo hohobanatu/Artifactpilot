@@ -3,11 +3,12 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { generateKeyPairSync, sign } from 'node:crypto';
 
 const repository = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const cli = path.join(repository, 'dist', 'cli.js');
 const schemaDirectory = path.join(repository, 'schemas');
-const schemaNames = ['subject', 'check', 'evidence', 'report', 'policy', 'evaluation'];
+const schemaNames = ['subject', 'check', 'evidence', 'report', 'policy', 'evaluation', 'sbom', 'attestation'];
 const schemas = new Map();
 const records = [];
 const mutations = [];
@@ -89,6 +90,12 @@ function checkById(report, id) {
   const check = report.checks.find((candidate) => candidate.id === id);
   if (!check) throw new Error(`Missing check ${id}`);
   return check;
+}
+
+function oraclePae(payloadType, payload) {
+  const type = Buffer.from(payloadType, 'utf8');
+  const space = Buffer.from(' ', 'ascii');
+  return Buffer.concat([Buffer.from('DSSEv1', 'ascii'), space, Buffer.from(String(type.length), 'ascii'), space, type, space, Buffer.from(String(payload.length), 'ascii'), space, payload]);
 }
 
 async function writeJson(name, value) {
@@ -237,6 +244,40 @@ async function main() {
   const doctor = await cliJson(['doctor']);
   record('cli:doctor-offline', 'cli', 'not_used', doctor.value.network, doctor);
   record('cli:doctor-optional-tools', 'cli', true, doctor.value.optionalTools.some((tool) => tool.name === 'apksigner' && tool.status === 'not_used'), doctor);
+  const sbomResult = await cliJson(['sbom', file('valid.deb'), '--source-date-epoch', '0']);
+  validate(sbomResult.value, 'sbom');
+  record('cli:sbom', 'cli', 'CycloneDX', sbomResult.value.bomFormat, sbomResult);
+  const reproducibleA = await cliJson(['inspect', file('valid.deb'), '--source-date-epoch', '0']);
+  const reproducibleB = await cliJson(['inspect', file('valid.deb'), '--source-date-epoch', '0']);
+  record('cli:reproducible', 'cli', true, reproducibleA.stdout === reproducibleB.stdout, reproducibleA);
+  const { privateKey, publicKey } = generateKeyPairSync('ed25519');
+  const payloadType = 'application/vnd.in-toto+json';
+  const statement = {
+    _type: 'https://in-toto.io/Statement/v1',
+    subject: [{ name: deb.value.subject.path, digest: { sha256: deb.value.subject.sha256 } }],
+    predicateType: 'https://slsa.dev/provenance/v1',
+    predicate: { buildDefinition: { builder: { id: 'https://builder.example/oracle' } } },
+  };
+  const payload = Buffer.from(JSON.stringify(statement));
+  const envelope = {
+    payload: payload.toString('base64'),
+    payloadType,
+    signatures: [{ keyid: 'oracle-key', sig: sign(null, oraclePae(payloadType, payload), privateKey).toString('base64') }],
+  };
+  const anchor = { keyid: 'oracle-key', publicKey: publicKey.export({ type: 'spki', format: 'pem' }) };
+  const attestationReportPath = await writeJson('attestation-report.json', deb.value);
+  const envelopePath = await writeJson('envelope.json', envelope);
+  const anchorPath = await writeJson('anchor.json', anchor);
+  const attestation = await cliJson(['verify-attestation', envelopePath, '--report', attestationReportPath, '--anchor', anchorPath]);
+  validate(attestation.value, 'attestation');
+  record('cli:attestation-valid', 'cli', 'passed', attestation.value.status, attestation);
+  const tamperedEnvelope = structuredClone(envelope);
+  const signatureBytes = Buffer.from(tamperedEnvelope.signatures[0].sig, 'base64');
+  signatureBytes[0] ^= 1;
+  tamperedEnvelope.signatures[0].sig = signatureBytes.toString('base64');
+  const tamperedPath = await writeJson('tampered-envelope.json', tamperedEnvelope);
+  const tamperedAttestation = await cliJson(['verify-attestation', tamperedPath, '--report', attestationReportPath, '--anchor', anchorPath]);
+  record('cli:attestation-tampered', 'cli', 'signature_verification_failed', tamperedAttestation.value.errorCode, tamperedAttestation, true);
   const bad = await cliJson(['inspect', file('does-not-exist')]);
   record('cli:bad-input', 'cli', 3, bad.code, bad, true);
   const jsonl = await cliJson(['jsonl'], `${JSON.stringify({ id: 'dup', command: 'doctor' })}\n${JSON.stringify({ id: 'dup', command: 'doctor' })}\n`);
@@ -287,7 +328,7 @@ async function main() {
   const survived = mutations.filter((entry) => entry.survived);
   const results = {
     schemaVersion: 1,
-    generatedAt: new Date().toISOString(),
+    generatedAt: process.env.SOURCE_DATE_EPOCH ? new Date(Number(process.env.SOURCE_DATE_EPOCH) * 1000).toISOString() : new Date().toISOString(),
     node: process.version,
     platform: process.platform,
     architecture: process.arch,

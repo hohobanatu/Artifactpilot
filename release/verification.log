@@ -1,440 +1,6 @@
 $ npm ci --ignore-scripts
  exit=0
 
-added 3 packages, and audited 4 packages in 968ms
-
-found 0 vulnerabilities
-
-$ npm run build
- exit=0
-
-> artifactpilot@1.0.0 build
-> tsc -p tsconfig.json
-
-
-$ npm test
- exit=0
-
-> artifactpilot@1.0.0 test
-> npm run build && node --test test/*.test.mjs
-
-
-> artifactpilot@1.0.0 build
-> tsc -p tsconfig.json
-
-TAP version 13
-# Subtest: DEB valid metadata, hashes and maintainer script presence
-ok 1 - DEB valid metadata, hashes and maintainer script presence
-  ---
-  duration_ms: 114.358065
-  type: 'test'
-  ...
-# Subtest: DEB unsafe entries are demonstrated failures
-ok 2 - DEB unsafe entries are demonstrated failures
-  ---
-  duration_ms: 94.878682
-  type: 'test'
-  ...
-# Subtest: DEB partial reads fail as invalid input artifacts
-ok 3 - DEB partial reads fail as invalid input artifacts
-  ---
-  duration_ms: 93.024249
-  type: 'test'
-  ...
-# Subtest: DEB missing metadata differs from unsupported compression
-ok 4 - DEB missing metadata differs from unsupported compression
-  ---
-  duration_ms: 76.321039
-  type: 'test'
-  ...
-# Subtest: APK valid manifest, ABI and unsigned signature presence
-ok 5 - APK valid manifest, ABI and unsigned signature presence
-  ---
-  duration_ms: 90.299003
-  type: 'test'
-  ...
-# Subtest: APK binary Android manifest metadata is readable
-ok 6 - APK binary Android manifest metadata is readable
-  ---
-  duration_ms: 93.977761
-  type: 'test'
-  ...
-# Subtest: APK signature presence is blocked pending trusted verification
-ok 7 - APK signature presence is blocked pending trusted verification
-  ---
-  duration_ms: 63.612022
-  type: 'test'
-  ...
-# Subtest: APK unsafe, duplicate, collision and CRC cases
-ok 8 - APK unsafe, duplicate, collision and CRC cases
-  ---
-  duration_ms: 52.796172
-  type: 'test'
-  ...
-# Subtest: APK encrypted and unsupported compression are blocked
-ok 9 - APK encrypted and unsupported compression are blocked
-  ---
-  duration_ms: 71.807391
-  type: 'test'
-  ...
-# Subtest: PE valid and signed presence without execution
-ok 10 - PE valid and signed presence without execution
-  ---
-  duration_ms: 92.49172
-  type: 'test'
-  ...
-# Subtest: PE truncated and misleading inputs fail explicitly
-ok 11 - PE truncated and misleading inputs fail explicitly
-  ---
-  duration_ms: 46.920774
-  type: 'test'
-  ...
-# Subtest: AppImage separates filesystem indicator and extraction limitations
-ok 12 - AppImage separates filesystem indicator and extraction limitations
-  ---
-  duration_ms: 90.005986
-  type: 'test'
-  ...
-# Subtest: ZIP integrity and Unicode names
-ok 13 - ZIP integrity and Unicode names
-  ---
-  duration_ms: 64.484378
-  type: 'test'
-  ...
-# Subtest: ZIP64 directory and entry sizes are supported
-ok 14 - ZIP64 directory and entry sizes are supported
-  ---
-  duration_ms: 104.186918
-  type: 'test'
-  ...
-# Subtest: ZIP unsafe, duplicate, collision and corrupt cases
-ok 15 - ZIP unsafe, duplicate, collision and corrupt cases
-  ---
-  duration_ms: 87.234499
-  type: 'test'
-  ...
-# Subtest: ZIP bombs and unsupported entries are bounded
-ok 16 - ZIP bombs and unsupported entries are bounded
-  ---
-  duration_ms: 98.879346
-  type: 'test'
-  ...
-# Subtest: Packaged web references and missing references
-ok 17 - Packaged web references and missing references
-  ---
-  duration_ms: 98.298678
-  type: 'test'
-  ...
-# Subtest: Web directory digest, Unicode path and missing references
-ok 18 - Web directory digest, Unicode path and missing references
-  ---
-  duration_ms: 108.024028
-  type: 'test'
-  ...
-# Subtest: Unknown formats are blocked rather than passed
-ok 19 - Unknown formats are blocked rather than passed
-  ---
-  duration_ms: 59.571968
-  type: 'test'
-  ...
-# Subtest: CLI inspect emits one JSON object and diagnostics stay on stderr
-ok 20 - CLI inspect emits one JSON object and diagnostics stay on stderr
-  ---
-  duration_ms: 379.559775
-  type: 'test'
-  ...
-# Subtest: CLI inspect returns demonstrated failure exit 1
-ok 21 - CLI inspect returns demonstrated failure exit 1
-  ---
-  duration_ms: 272.18451
-  type: 'test'
-  ...
-# Subtest: CLI plan and evaluate require explicit policy and return incomplete
-ok 22 - CLI plan and evaluate require explicit policy and return incomplete
-  ---
-  duration_ms: 628.209955
-  type: 'test'
-  ...
-# Subtest: CLI diff and doctor are machine readable
-ok 23 - CLI diff and doctor are machine readable
-  ---
-  duration_ms: 808.884551
-  type: 'test'
-  ...
-# Subtest: CLI handles spaces and Romanian Unicode paths
-ok 24 - CLI handles spaces and Romanian Unicode paths
-  ---
-  duration_ms: 224.194883
-  type: 'test'
-  ...
-# Subtest: CLI bad input returns structured error and exit 3
-ok 25 - CLI bad input returns structured error and exit 3
-  ---
-  duration_ms: 163.366616
-  type: 'test'
-  ...
-# Subtest: JSONL rejects duplicate ids and preserves request ids
-ok 26 - JSONL rejects duplicate ids and preserves request ids
-  ---
-  duration_ms: 173.737967
-  type: 'test'
-  ...
-# Subtest: JSONL timeout and cancellation are bounded
-ok 27 - JSONL timeout and cancellation are bounded
-  ---
-  duration_ms: 134.694262
-  type: 'test'
-  ...
-# Subtest: plan contains typed steps and exact target binding
-ok 28 - plan contains typed steps and exact target binding
-  ---
-  duration_ms: 164.833277
-  type: 'test'
-  ...
-# Subtest: missing evidence is incomplete rather than failed
-ok 29 - missing evidence is incomplete rather than failed
-  ---
-  duration_ms: 104.115186
-  type: 'test'
-  ...
-# Subtest: trusted host observations can satisfy an explicit policy
-ok 30 - trusted host observations can satisfy an explicit policy
-  ---
-  duration_ms: 74.655626
-  type: 'test'
-  ...
-# Subtest: failed install remains failed after a passed dependency simulation
-ok 31 - failed install remains failed after a passed dependency simulation
-  ---
-  duration_ms: 111.008033
-  type: 'test'
-  ...
-# Subtest: reordered events preserve a failed install before simulation
-ok 32 - reordered events preserve a failed install before simulation
-  ---
-  duration_ms: 96.020441
-  type: 'test'
-  ...
-# Subtest: target architecture mismatch cannot be blessed by runtime observations
-ok 33 - target architecture mismatch cannot be blessed by runtime observations
-  ---
-  duration_ms: 57.233228
-  type: 'test'
-  ...
-# Subtest: fake host cannot bless runtime checks
-ok 34 - fake host cannot bless runtime checks
-  ---
-  duration_ms: 55.12684
-  type: 'test'
-  ...
-# Subtest: imported evidence defaults to untrusted
-ok 35 - imported evidence defaults to untrusted
-  ---
-  duration_ms: 75.158132
-  type: 'test'
-  ...
-# Subtest: host summaries are redacted and byte bounded
-ok 36 - host summaries are redacted and byte bounded
-  ---
-  duration_ms: 100.530399
-  type: 'test'
-  ...
-# Subtest: user supplied runtime boolean cannot bless a check
-ok 37 - user supplied runtime boolean cannot bless a check
-  ---
-  duration_ms: 52.25453
-  type: 'test'
-  ...
-# Subtest: trusted events embedded in an imported report cannot bless runtime
-ok 38 - trusted events embedded in an imported report cannot bless runtime
-  ---
-  duration_ms: 96.244744
-  type: 'test'
-  ...
-# Subtest: digest and target bindings reject mismatched observations
-ok 39 - digest and target bindings reject mismatched observations
-  ---
-  duration_ms: 78.795259
-  type: 'test'
-  ...
-# Subtest: observer deny is incomplete and recorded
-ok 40 - observer deny is incomplete and recorded
-  ---
-  duration_ms: 73.558935
-  type: 'test'
-  ...
-# Subtest: replay and conflict are rejected without trusting fake evidence
-ok 41 - replay and conflict are rejected without trusting fake evidence
-  ---
-  duration_ms: 70.536694
-  type: 'test'
-  ...
-# Subtest: stale observation cannot replace newer chronology
-ok 42 - stale observation cannot replace newer chronology
-  ---
-  duration_ms: 83.208482
-  type: 'test'
-  ...
-# Subtest: schemaVersion 1 reports without optional fields remain compatible
-ok 43 - schemaVersion 1 reports without optional fields remain compatible
-  ---
-  duration_ms: 91.736797
-  type: 'test'
-  ...
-# Subtest: diff reports added, removed, changed and unchanged checks
-ok 44 - diff reports added, removed, changed and unchanged checks
-  ---
-  duration_ms: 64.05967
-  type: 'test'
-  ...
-# Subtest: executor requires a matching explicit grant
-ok 45 - executor requires a matching explicit grant
-  ---
-  duration_ms: 151.807114
-  type: 'test'
-  ...
-# Subtest: executor rejects a subject change between plan and run
-ok 46 - executor rejects a subject change between plan and run
-  ---
-  duration_ms: 112.069358
-  type: 'test'
-  ...
-# Subtest: fake executor produces bound observations and cleanup
-ok 47 - fake executor produces bound observations and cleanup
-  ---
-  duration_ms: 74.615765
-  type: 'test'
-  ...
-# Subtest: timeout stops execution and invokes cleanup
-ok 48 - timeout stops execution and invokes cleanup
-  ---
-  duration_ms: 90.882011
-  type: 'test'
-  ...
-# Subtest: cancellation stops execution and invokes cleanup
-ok 49 - cancellation stops execution and invokes cleanup
-  ---
-  duration_ms: 98.360528
-  type: 'test'
-  ...
-# Subtest: JSONL timeout rejects the request and frees the queue
-ok 50 - JSONL timeout rejects the request and frees the queue
-  ---
-  duration_ms: 13.485037
-  type: 'test'
-  ...
-# Subtest: JSONL cancellation aborts the active request
-ok 51 - JSONL cancellation aborts the active request
-  ---
-  duration_ms: 1.21693
-  type: 'test'
-  ...
-# Subtest: JSONL bounded queue rejects excess work
-ok 52 - JSONL bounded queue rejects excess work
-  ---
-  duration_ms: 23.422558
-  type: 'test'
-  ...
-# Subtest: agent summary respects UTF-8 byte budget and remains valid JSON
-ok 53 - agent summary respects UTF-8 byte budget and remains valid JSON
-  ---
-  duration_ms: 1.515946
-  type: 'test'
-  ...
-# Subtest: agent summary is deterministic and prioritizes blockers
-ok 54 - agent summary is deterministic and prioritizes blockers
-  ---
-  duration_ms: 0.273967
-  type: 'test'
-  ...
-1..54
-# tests 54
-# suites 0
-# pass 54
-# fail 0
-# cancelled 0
-# skipped 0
-# todo 0
-# duration_ms 2986.521747
-
-$ /usr/bin/node oracle/oracle.mjs
- exit=0
-
-$ /usr/bin/node scripts/benchmark.mjs
- exit=0
-{
-  "schemaVersion": 1,
-  "generatedAt": "2026-12-20T18:59:37.730Z",
-  "node": "v22.24.0",
-  "platform": "linux",
-  "architecture": "x64",
-  "methodology": "First inspection is cold; remaining five inspections are warm in the same Node process. External tool calls are zero because core inspection uses only Node built-ins.",
-  "artifacts": {
-    "small": {
-      "path": "valid.deb",
-      "bytes": 694,
-      "coldMs": {
-        "p50": 10.264755,
-        "p95": 10.264755
-      },
-      "warmMs": {
-        "p50": 1.237312,
-        "p95": 1.533223
-      },
-      "allMs": [
-        10.264755,
-        1.533223,
-        1.385795,
-        1.01444,
-        1.237312,
-        0.890077
-      ],
-      "rssBytes": {
-        "p50": 55214080,
-        "p95": 55214080,
-        "last": 55214080
-      },
-      "externalToolCalls": 0
-    },
-    "large": {
-      "path": "large-synthetic.zip",
-      "bytes": 4194420,
-      "coldMs": {
-        "p50": 53.152307,
-        "p95": 53.152307
-      },
-      "warmMs": {
-        "p50": 52.373893,
-        "p95": 53.509321
-      },
-      "allMs": [
-        53.152307,
-        52.373893,
-        53.411557,
-        50.175362,
-        53.509321,
-        50.012782
-      ],
-      "rssBytes": {
-        "p50": 67665920,
-        "p95": 80117760,
-        "last": 80117760
-      },
-      "externalToolCalls": 0
-    }
-  },
-  "limitations": [
-    "Cold measurement is process-local, not a fresh operating-system process cold start.",
-    "Synthetic stored ZIP is used for the large artifact; no performance claim is made for other platforms."
-  ]
-}
-
-$ unzip -q <repo>/release/ArtifactPilot-v1.0.0-source.zip -d <tmp>/clean-source
- exit=0
-
-$ npm ci --ignore-scripts
- exit=0
-
 added 3 packages, and audited 4 packages in 1s
 
 found 0 vulnerabilities
@@ -460,339 +26,933 @@ TAP version 13
 # Subtest: DEB valid metadata, hashes and maintainer script presence
 ok 1 - DEB valid metadata, hashes and maintainer script presence
   ---
-  duration_ms: 124.989073
+  duration_ms: 105.288492
   type: 'test'
   ...
 # Subtest: DEB unsafe entries are demonstrated failures
 ok 2 - DEB unsafe entries are demonstrated failures
   ---
-  duration_ms: 97.378529
+  duration_ms: 106.367869
   type: 'test'
   ...
 # Subtest: DEB partial reads fail as invalid input artifacts
 ok 3 - DEB partial reads fail as invalid input artifacts
   ---
-  duration_ms: 64.431934
+  duration_ms: 61.514186
   type: 'test'
   ...
 # Subtest: DEB missing metadata differs from unsupported compression
 ok 4 - DEB missing metadata differs from unsupported compression
   ---
-  duration_ms: 72.523325
+  duration_ms: 70.157525
   type: 'test'
   ...
 # Subtest: APK valid manifest, ABI and unsigned signature presence
 ok 5 - APK valid manifest, ABI and unsigned signature presence
   ---
-  duration_ms: 99.561554
+  duration_ms: 88.934859
   type: 'test'
   ...
 # Subtest: APK binary Android manifest metadata is readable
 ok 6 - APK binary Android manifest metadata is readable
   ---
-  duration_ms: 68.894774
+  duration_ms: 67.049903
   type: 'test'
   ...
 # Subtest: APK signature presence is blocked pending trusted verification
 ok 7 - APK signature presence is blocked pending trusted verification
   ---
-  duration_ms: 70.29723
+  duration_ms: 45.289798
   type: 'test'
   ...
 # Subtest: APK unsafe, duplicate, collision and CRC cases
 ok 8 - APK unsafe, duplicate, collision and CRC cases
   ---
-  duration_ms: 74.344235
+  duration_ms: 111.791909
   type: 'test'
   ...
 # Subtest: APK encrypted and unsupported compression are blocked
 ok 9 - APK encrypted and unsupported compression are blocked
   ---
-  duration_ms: 118.783975
+  duration_ms: 87.159635
   type: 'test'
   ...
 # Subtest: PE valid and signed presence without execution
 ok 10 - PE valid and signed presence without execution
   ---
-  duration_ms: 65.602519
+  duration_ms: 71.921988
   type: 'test'
   ...
 # Subtest: PE truncated and misleading inputs fail explicitly
 ok 11 - PE truncated and misleading inputs fail explicitly
   ---
-  duration_ms: 50.607467
+  duration_ms: 91.804664
   type: 'test'
   ...
 # Subtest: AppImage separates filesystem indicator and extraction limitations
 ok 12 - AppImage separates filesystem indicator and extraction limitations
   ---
-  duration_ms: 89.442835
+  duration_ms: 70.594783
   type: 'test'
   ...
 # Subtest: ZIP integrity and Unicode names
 ok 13 - ZIP integrity and Unicode names
   ---
-  duration_ms: 65.119743
+  duration_ms: 77.678114
   type: 'test'
   ...
 # Subtest: ZIP64 directory and entry sizes are supported
 ok 14 - ZIP64 directory and entry sizes are supported
   ---
-  duration_ms: 78.655772
+  duration_ms: 92.726888
   type: 'test'
   ...
 # Subtest: ZIP unsafe, duplicate, collision and corrupt cases
 ok 15 - ZIP unsafe, duplicate, collision and corrupt cases
   ---
-  duration_ms: 67.087374
+  duration_ms: 65.057176
   type: 'test'
   ...
 # Subtest: ZIP bombs and unsupported entries are bounded
 ok 16 - ZIP bombs and unsupported entries are bounded
   ---
-  duration_ms: 53.724194
+  duration_ms: 49.268662
   type: 'test'
   ...
 # Subtest: Packaged web references and missing references
 ok 17 - Packaged web references and missing references
   ---
-  duration_ms: 61.172694
+  duration_ms: 83.452427
   type: 'test'
   ...
 # Subtest: Web directory digest, Unicode path and missing references
 ok 18 - Web directory digest, Unicode path and missing references
   ---
-  duration_ms: 110.971278
+  duration_ms: 50.250376
   type: 'test'
   ...
 # Subtest: Unknown formats are blocked rather than passed
 ok 19 - Unknown formats are blocked rather than passed
   ---
-  duration_ms: 64.669005
+  duration_ms: 60.969546
+  type: 'test'
+  ...
+# Subtest: valid DSSE SLSA provenance verifies offline
+ok 20 - valid DSSE SLSA provenance verifies offline
+  ---
+  duration_ms: 133.278571
+  type: 'test'
+  ...
+# Subtest: tampered signatures and wrong subjects fail closed
+ok 21 - tampered signatures and wrong subjects fail closed
+  ---
+  duration_ms: 82.508975
+  type: 'test'
+  ...
+# Subtest: predicate allowlist and missing trust anchors are enforced
+ok 22 - predicate allowlist and missing trust anchors are enforced
+  ---
+  duration_ms: 78.299393
+  type: 'test'
+  ...
+# Subtest: attestation CLI verifies a public-key trust anchor
+ok 23 - attestation CLI verifies a public-key trust anchor
+  ---
+  duration_ms: 274.108789
   type: 'test'
   ...
 # Subtest: CLI inspect emits one JSON object and diagnostics stay on stderr
-ok 20 - CLI inspect emits one JSON object and diagnostics stay on stderr
+ok 24 - CLI inspect emits one JSON object and diagnostics stay on stderr
   ---
-  duration_ms: 360.758665
+  duration_ms: 282.509379
   type: 'test'
   ...
 # Subtest: CLI inspect returns demonstrated failure exit 1
-ok 21 - CLI inspect returns demonstrated failure exit 1
+ok 25 - CLI inspect returns demonstrated failure exit 1
   ---
-  duration_ms: 301.818929
+  duration_ms: 299.446228
   type: 'test'
   ...
 # Subtest: CLI plan and evaluate require explicit policy and return incomplete
-ok 22 - CLI plan and evaluate require explicit policy and return incomplete
+ok 26 - CLI plan and evaluate require explicit policy and return incomplete
   ---
-  duration_ms: 657.347921
+  duration_ms: 670.292652
   type: 'test'
   ...
 # Subtest: CLI diff and doctor are machine readable
-ok 23 - CLI diff and doctor are machine readable
+ok 27 - CLI diff and doctor are machine readable
   ---
-  duration_ms: 957.48802
+  duration_ms: 673.139208
   type: 'test'
   ...
 # Subtest: CLI handles spaces and Romanian Unicode paths
-ok 24 - CLI handles spaces and Romanian Unicode paths
+ok 28 - CLI handles spaces and Romanian Unicode paths
   ---
-  duration_ms: 221.715831
+  duration_ms: 327.486044
   type: 'test'
   ...
 # Subtest: CLI bad input returns structured error and exit 3
-ok 25 - CLI bad input returns structured error and exit 3
+ok 29 - CLI bad input returns structured error and exit 3
   ---
-  duration_ms: 182.082278
+  duration_ms: 295.519656
   type: 'test'
   ...
 # Subtest: JSONL rejects duplicate ids and preserves request ids
-ok 26 - JSONL rejects duplicate ids and preserves request ids
+ok 30 - JSONL rejects duplicate ids and preserves request ids
   ---
-  duration_ms: 191.393111
+  duration_ms: 301.321389
   type: 'test'
   ...
 # Subtest: JSONL timeout and cancellation are bounded
-ok 27 - JSONL timeout and cancellation are bounded
+ok 31 - JSONL timeout and cancellation are bounded
   ---
-  duration_ms: 145.025759
+  duration_ms: 157.103254
   type: 'test'
   ...
 # Subtest: plan contains typed steps and exact target binding
-ok 28 - plan contains typed steps and exact target binding
+ok 32 - plan contains typed steps and exact target binding
   ---
-  duration_ms: 187.355375
+  duration_ms: 169.16562
   type: 'test'
   ...
 # Subtest: missing evidence is incomplete rather than failed
-ok 29 - missing evidence is incomplete rather than failed
+ok 33 - missing evidence is incomplete rather than failed
   ---
-  duration_ms: 78.843502
+  duration_ms: 56.904987
   type: 'test'
   ...
 # Subtest: trusted host observations can satisfy an explicit policy
-ok 30 - trusted host observations can satisfy an explicit policy
+ok 34 - trusted host observations can satisfy an explicit policy
   ---
-  duration_ms: 69.413913
+  duration_ms: 85.050818
   type: 'test'
   ...
 # Subtest: failed install remains failed after a passed dependency simulation
-ok 31 - failed install remains failed after a passed dependency simulation
+ok 35 - failed install remains failed after a passed dependency simulation
   ---
-  duration_ms: 115.499658
+  duration_ms: 72.804614
   type: 'test'
   ...
 # Subtest: reordered events preserve a failed install before simulation
-ok 32 - reordered events preserve a failed install before simulation
+ok 36 - reordered events preserve a failed install before simulation
   ---
-  duration_ms: 78.049749
+  duration_ms: 91.400643
   type: 'test'
   ...
 # Subtest: target architecture mismatch cannot be blessed by runtime observations
-ok 33 - target architecture mismatch cannot be blessed by runtime observations
+ok 37 - target architecture mismatch cannot be blessed by runtime observations
   ---
-  duration_ms: 72.36489
+  duration_ms: 96.411824
   type: 'test'
   ...
 # Subtest: fake host cannot bless runtime checks
-ok 34 - fake host cannot bless runtime checks
+ok 38 - fake host cannot bless runtime checks
   ---
-  duration_ms: 75.983504
+  duration_ms: 49.145522
   type: 'test'
   ...
 # Subtest: imported evidence defaults to untrusted
-ok 35 - imported evidence defaults to untrusted
+ok 39 - imported evidence defaults to untrusted
   ---
-  duration_ms: 128.663307
+  duration_ms: 98.83586
   type: 'test'
   ...
 # Subtest: host summaries are redacted and byte bounded
-ok 36 - host summaries are redacted and byte bounded
+ok 40 - host summaries are redacted and byte bounded
   ---
-  duration_ms: 66.675942
+  duration_ms: 90.883094
   type: 'test'
   ...
 # Subtest: user supplied runtime boolean cannot bless a check
-ok 37 - user supplied runtime boolean cannot bless a check
+ok 41 - user supplied runtime boolean cannot bless a check
   ---
-  duration_ms: 89.989132
+  duration_ms: 86.870115
   type: 'test'
   ...
 # Subtest: trusted events embedded in an imported report cannot bless runtime
-ok 38 - trusted events embedded in an imported report cannot bless runtime
+ok 42 - trusted events embedded in an imported report cannot bless runtime
   ---
-  duration_ms: 69.623154
+  duration_ms: 46.075551
   type: 'test'
   ...
 # Subtest: digest and target bindings reject mismatched observations
-ok 39 - digest and target bindings reject mismatched observations
+ok 43 - digest and target bindings reject mismatched observations
   ---
-  duration_ms: 91.986241
+  duration_ms: 86.862765
   type: 'test'
   ...
 # Subtest: observer deny is incomplete and recorded
-ok 40 - observer deny is incomplete and recorded
+ok 44 - observer deny is incomplete and recorded
   ---
-  duration_ms: 66.610458
+  duration_ms: 65.721941
   type: 'test'
   ...
 # Subtest: replay and conflict are rejected without trusting fake evidence
-ok 41 - replay and conflict are rejected without trusting fake evidence
+ok 45 - replay and conflict are rejected without trusting fake evidence
   ---
-  duration_ms: 54.818146
+  duration_ms: 96.951689
   type: 'test'
   ...
 # Subtest: stale observation cannot replace newer chronology
-ok 42 - stale observation cannot replace newer chronology
+ok 46 - stale observation cannot replace newer chronology
   ---
-  duration_ms: 56.974601
+  duration_ms: 73.377249
   type: 'test'
   ...
 # Subtest: schemaVersion 1 reports without optional fields remain compatible
-ok 43 - schemaVersion 1 reports without optional fields remain compatible
+ok 47 - schemaVersion 1 reports without optional fields remain compatible
   ---
-  duration_ms: 84.428719
+  duration_ms: 85.857638
   type: 'test'
   ...
 # Subtest: diff reports added, removed, changed and unchanged checks
-ok 44 - diff reports added, removed, changed and unchanged checks
+ok 48 - diff reports added, removed, changed and unchanged checks
   ---
-  duration_ms: 70.982242
+  duration_ms: 68.790167
   type: 'test'
   ...
 # Subtest: executor requires a matching explicit grant
-ok 45 - executor requires a matching explicit grant
+ok 49 - executor requires a matching explicit grant
   ---
-  duration_ms: 179.265378
+  duration_ms: 123.208885
   type: 'test'
   ...
 # Subtest: executor rejects a subject change between plan and run
-ok 46 - executor rejects a subject change between plan and run
+ok 50 - executor rejects a subject change between plan and run
   ---
-  duration_ms: 97.879376
+  duration_ms: 55.510306
+  type: 'test'
+  ...
+# Subtest: executor policy denies actions and excessive resources
+ok 51 - executor policy denies actions and excessive resources
+  ---
+  duration_ms: 70.269724
   type: 'test'
   ...
 # Subtest: fake executor produces bound observations and cleanup
-ok 47 - fake executor produces bound observations and cleanup
+ok 52 - fake executor produces bound observations and cleanup
   ---
-  duration_ms: 87.82932
+  duration_ms: 85.294172
   type: 'test'
   ...
 # Subtest: timeout stops execution and invokes cleanup
-ok 48 - timeout stops execution and invokes cleanup
+ok 53 - timeout stops execution and invokes cleanup
   ---
-  duration_ms: 49.511888
+  duration_ms: 104.887471
   type: 'test'
   ...
 # Subtest: cancellation stops execution and invokes cleanup
-ok 49 - cancellation stops execution and invokes cleanup
+ok 54 - cancellation stops execution and invokes cleanup
   ---
-  duration_ms: 67.039673
+  duration_ms: 84.541363
   type: 'test'
   ...
 # Subtest: JSONL timeout rejects the request and frees the queue
-ok 50 - JSONL timeout rejects the request and frees the queue
+ok 55 - JSONL timeout rejects the request and frees the queue
   ---
-  duration_ms: 14.212374
+  duration_ms: 12.112794
   type: 'test'
   ...
 # Subtest: JSONL cancellation aborts the active request
-ok 51 - JSONL cancellation aborts the active request
+ok 56 - JSONL cancellation aborts the active request
   ---
-  duration_ms: 0.556816
+  duration_ms: 0.640361
   type: 'test'
   ...
 # Subtest: JSONL bounded queue rejects excess work
-ok 52 - JSONL bounded queue rejects excess work
+ok 57 - JSONL bounded queue rejects excess work
   ---
-  duration_ms: 21.93381
+  duration_ms: 20.803618
+  type: 'test'
+  ...
+# Subtest: malformed ELF section offsets produce a report instead of an exception
+ok 58 - malformed ELF section offsets produce a report instead of an exception
+  ---
+  duration_ms: 154.999577
+  type: 'test'
+  ...
+# Subtest: stable canonical serialization handles undefined values
+ok 59 - stable canonical serialization handles undefined values
+  ---
+  duration_ms: 1.324728
+  type: 'test'
+  ...
+# Subtest: SBOM contains CycloneDX root, dependencies and deterministic metadata
+ok 60 - SBOM contains CycloneDX root, dependencies and deterministic metadata
+  ---
+  duration_ms: 155.22245
+  type: 'test'
+  ...
+# Subtest: SBOM CLI emits machine-readable JSON
+ok 61 - SBOM CLI emits machine-readable JSON
+  ---
+  duration_ms: 231.322179
+  type: 'test'
+  ...
+# Subtest: SOURCE_DATE_EPOCH makes inspection reports reproducible
+ok 62 - SOURCE_DATE_EPOCH makes inspection reports reproducible
+  ---
+  duration_ms: 50.410567
+  type: 'test'
+  ...
+# Subtest: invalid SOURCE_DATE_EPOCH is rejected explicitly
+ok 63 - invalid SOURCE_DATE_EPOCH is rejected explicitly
+  ---
+  duration_ms: 38.820727
   type: 'test'
   ...
 # Subtest: agent summary respects UTF-8 byte budget and remains valid JSON
-ok 53 - agent summary respects UTF-8 byte budget and remains valid JSON
+ok 64 - agent summary respects UTF-8 byte budget and remains valid JSON
   ---
-  duration_ms: 5.158072
+  duration_ms: 1.25068
   type: 'test'
   ...
 # Subtest: agent summary is deterministic and prioritizes blockers
-ok 54 - agent summary is deterministic and prioritizes blockers
+ok 65 - agent summary is deterministic and prioritizes blockers
   ---
-  duration_ms: 0.802557
+  duration_ms: 0.233229
   type: 'test'
   ...
-1..54
-# tests 54
+1..65
+# tests 65
 # suites 0
-# pass 54
+# pass 65
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 3202.194721
+# duration_ms 3484.954345
 
 $ /usr/bin/node oracle/oracle.mjs
  exit=0
+
+$ /usr/bin/node scripts/benchmark.mjs
+ exit=0
+{
+  "schemaVersion": 1,
+  "generatedAt": "1970-01-01T00:00:00.000Z",
+  "node": "v22.24.0",
+  "platform": "linux",
+  "architecture": "x64",
+  "methodology": "First inspection is cold; remaining five inspections are warm in the same Node process. External tool calls are zero because core inspection uses only Node built-ins.",
+  "artifacts": {
+    "small": {
+      "path": "valid.deb",
+      "bytes": 694,
+      "coldMs": {
+        "p50": 9.709055,
+        "p95": 9.709055
+      },
+      "warmMs": {
+        "p50": 1.33562,
+        "p95": 1.618791
+      },
+      "allMs": [
+        9.709055,
+        1.579278,
+        1.618791,
+        1.174815,
+        1.33562,
+        1.080423
+      ],
+      "rssBytes": {
+        "p50": 55083008,
+        "p95": 55214080,
+        "last": 55214080
+      },
+      "externalToolCalls": 0
+    },
+    "large": {
+      "path": "large-synthetic.zip",
+      "bytes": 4194420,
+      "coldMs": {
+        "p50": 54.755215,
+        "p95": 54.755215
+      },
+      "warmMs": {
+        "p50": 50.869445,
+        "p95": 53.058402
+      },
+      "allMs": [
+        54.755215,
+        50.011478,
+        51.090805,
+        53.058402,
+        50.869445,
+        48.495189
+      ],
+      "rssBytes": {
+        "p50": 67665920,
+        "p95": 80248832,
+        "last": 80248832
+      },
+      "externalToolCalls": 0
+    }
+  },
+  "limitations": [
+    "Cold measurement is process-local, not a fresh operating-system process cold start.",
+    "Synthetic stored ZIP is used for the large artifact; no performance claim is made for other platforms."
+  ]
+}
+
+$ /usr/bin/node scripts/fuzz.mjs
+ exit=0
+{
+  "schemaVersion": 1,
+  "generatedAt": "1970-01-01T00:00:00.000Z",
+  "seed": "0x12345678",
+  "iterations": 500,
+  "expectedOutcomes": 500,
+  "unexpectedErrors": 0,
+  "unexpected": [],
+  "node": "v22.24.0",
+  "platform": "linux"
+}
+
+$ unzip -q <repo>/release/ArtifactPilot-v1.0.0-source.zip -d <tmp>/clean-source
+ exit=0
+
+$ npm ci --ignore-scripts
+ exit=0
+
+added 3 packages, and audited 4 packages in 980ms
+
+found 0 vulnerabilities
+
+$ npm run build
+ exit=0
+
+> artifactpilot@1.0.0 build
+> tsc -p tsconfig.json
+
+
+$ npm test
+ exit=0
+
+> artifactpilot@1.0.0 test
+> npm run build && node --test test/*.test.mjs
+
+
+> artifactpilot@1.0.0 build
+> tsc -p tsconfig.json
+
+TAP version 13
+# Subtest: DEB valid metadata, hashes and maintainer script presence
+ok 1 - DEB valid metadata, hashes and maintainer script presence
+  ---
+  duration_ms: 144.099691
+  type: 'test'
+  ...
+# Subtest: DEB unsafe entries are demonstrated failures
+ok 2 - DEB unsafe entries are demonstrated failures
+  ---
+  duration_ms: 105.84889
+  type: 'test'
+  ...
+# Subtest: DEB partial reads fail as invalid input artifacts
+ok 3 - DEB partial reads fail as invalid input artifacts
+  ---
+  duration_ms: 73.766344
+  type: 'test'
+  ...
+# Subtest: DEB missing metadata differs from unsupported compression
+ok 4 - DEB missing metadata differs from unsupported compression
+  ---
+  duration_ms: 97.003228
+  type: 'test'
+  ...
+# Subtest: APK valid manifest, ABI and unsigned signature presence
+ok 5 - APK valid manifest, ABI and unsigned signature presence
+  ---
+  duration_ms: 82.009778
+  type: 'test'
+  ...
+# Subtest: APK binary Android manifest metadata is readable
+ok 6 - APK binary Android manifest metadata is readable
+  ---
+  duration_ms: 72.002217
+  type: 'test'
+  ...
+# Subtest: APK signature presence is blocked pending trusted verification
+ok 7 - APK signature presence is blocked pending trusted verification
+  ---
+  duration_ms: 94.907998
+  type: 'test'
+  ...
+# Subtest: APK unsafe, duplicate, collision and CRC cases
+ok 8 - APK unsafe, duplicate, collision and CRC cases
+  ---
+  duration_ms: 81.800902
+  type: 'test'
+  ...
+# Subtest: APK encrypted and unsupported compression are blocked
+ok 9 - APK encrypted and unsupported compression are blocked
+  ---
+  duration_ms: 84.673043
+  type: 'test'
+  ...
+# Subtest: PE valid and signed presence without execution
+ok 10 - PE valid and signed presence without execution
+  ---
+  duration_ms: 80.397744
+  type: 'test'
+  ...
+# Subtest: PE truncated and misleading inputs fail explicitly
+ok 11 - PE truncated and misleading inputs fail explicitly
+  ---
+  duration_ms: 60.232471
+  type: 'test'
+  ...
+# Subtest: AppImage separates filesystem indicator and extraction limitations
+ok 12 - AppImage separates filesystem indicator and extraction limitations
+  ---
+  duration_ms: 85.67204
+  type: 'test'
+  ...
+# Subtest: ZIP integrity and Unicode names
+ok 13 - ZIP integrity and Unicode names
+  ---
+  duration_ms: 82.031575
+  type: 'test'
+  ...
+# Subtest: ZIP64 directory and entry sizes are supported
+ok 14 - ZIP64 directory and entry sizes are supported
+  ---
+  duration_ms: 80.239285
+  type: 'test'
+  ...
+# Subtest: ZIP unsafe, duplicate, collision and corrupt cases
+ok 15 - ZIP unsafe, duplicate, collision and corrupt cases
+  ---
+  duration_ms: 74.236172
+  type: 'test'
+  ...
+# Subtest: ZIP bombs and unsupported entries are bounded
+ok 16 - ZIP bombs and unsupported entries are bounded
+  ---
+  duration_ms: 55.582822
+  type: 'test'
+  ...
+# Subtest: Packaged web references and missing references
+ok 17 - Packaged web references and missing references
+  ---
+  duration_ms: 63.552329
+  type: 'test'
+  ...
+# Subtest: Web directory digest, Unicode path and missing references
+ok 18 - Web directory digest, Unicode path and missing references
+  ---
+  duration_ms: 97.404061
+  type: 'test'
+  ...
+# Subtest: Unknown formats are blocked rather than passed
+ok 19 - Unknown formats are blocked rather than passed
+  ---
+  duration_ms: 51.930932
+  type: 'test'
+  ...
+# Subtest: valid DSSE SLSA provenance verifies offline
+ok 20 - valid DSSE SLSA provenance verifies offline
+  ---
+  duration_ms: 151.734361
+  type: 'test'
+  ...
+# Subtest: tampered signatures and wrong subjects fail closed
+ok 21 - tampered signatures and wrong subjects fail closed
+  ---
+  duration_ms: 63.335054
+  type: 'test'
+  ...
+# Subtest: predicate allowlist and missing trust anchors are enforced
+ok 22 - predicate allowlist and missing trust anchors are enforced
+  ---
+  duration_ms: 59.068985
+  type: 'test'
+  ...
+# Subtest: attestation CLI verifies a public-key trust anchor
+ok 23 - attestation CLI verifies a public-key trust anchor
+  ---
+  duration_ms: 286.079129
+  type: 'test'
+  ...
+# Subtest: CLI inspect emits one JSON object and diagnostics stay on stderr
+ok 24 - CLI inspect emits one JSON object and diagnostics stay on stderr
+  ---
+  duration_ms: 331.002919
+  type: 'test'
+  ...
+# Subtest: CLI inspect returns demonstrated failure exit 1
+ok 25 - CLI inspect returns demonstrated failure exit 1
+  ---
+  duration_ms: 318.794644
+  type: 'test'
+  ...
+# Subtest: CLI plan and evaluate require explicit policy and return incomplete
+ok 26 - CLI plan and evaluate require explicit policy and return incomplete
+  ---
+  duration_ms: 784.167684
+  type: 'test'
+  ...
+# Subtest: CLI diff and doctor are machine readable
+ok 27 - CLI diff and doctor are machine readable
+  ---
+  duration_ms: 846.647524
+  type: 'test'
+  ...
+# Subtest: CLI handles spaces and Romanian Unicode paths
+ok 28 - CLI handles spaces and Romanian Unicode paths
+  ---
+  duration_ms: 321.191222
+  type: 'test'
+  ...
+# Subtest: CLI bad input returns structured error and exit 3
+ok 29 - CLI bad input returns structured error and exit 3
+  ---
+  duration_ms: 238.649956
+  type: 'test'
+  ...
+# Subtest: JSONL rejects duplicate ids and preserves request ids
+ok 30 - JSONL rejects duplicate ids and preserves request ids
+  ---
+  duration_ms: 336.402926
+  type: 'test'
+  ...
+# Subtest: JSONL timeout and cancellation are bounded
+ok 31 - JSONL timeout and cancellation are bounded
+  ---
+  duration_ms: 136.484223
+  type: 'test'
+  ...
+# Subtest: plan contains typed steps and exact target binding
+ok 32 - plan contains typed steps and exact target binding
+  ---
+  duration_ms: 134.34914
+  type: 'test'
+  ...
+# Subtest: missing evidence is incomplete rather than failed
+ok 33 - missing evidence is incomplete rather than failed
+  ---
+  duration_ms: 107.609314
+  type: 'test'
+  ...
+# Subtest: trusted host observations can satisfy an explicit policy
+ok 34 - trusted host observations can satisfy an explicit policy
+  ---
+  duration_ms: 106.058275
+  type: 'test'
+  ...
+# Subtest: failed install remains failed after a passed dependency simulation
+ok 35 - failed install remains failed after a passed dependency simulation
+  ---
+  duration_ms: 77.387393
+  type: 'test'
+  ...
+# Subtest: reordered events preserve a failed install before simulation
+ok 36 - reordered events preserve a failed install before simulation
+  ---
+  duration_ms: 62.733768
+  type: 'test'
+  ...
+# Subtest: target architecture mismatch cannot be blessed by runtime observations
+ok 37 - target architecture mismatch cannot be blessed by runtime observations
+  ---
+  duration_ms: 81.110801
+  type: 'test'
+  ...
+# Subtest: fake host cannot bless runtime checks
+ok 38 - fake host cannot bless runtime checks
+  ---
+  duration_ms: 93.389908
+  type: 'test'
+  ...
+# Subtest: imported evidence defaults to untrusted
+ok 39 - imported evidence defaults to untrusted
+  ---
+  duration_ms: 81.041973
+  type: 'test'
+  ...
+# Subtest: host summaries are redacted and byte bounded
+ok 40 - host summaries are redacted and byte bounded
+  ---
+  duration_ms: 83.567591
+  type: 'test'
+  ...
+# Subtest: user supplied runtime boolean cannot bless a check
+ok 41 - user supplied runtime boolean cannot bless a check
+  ---
+  duration_ms: 82.722117
+  type: 'test'
+  ...
+# Subtest: trusted events embedded in an imported report cannot bless runtime
+ok 42 - trusted events embedded in an imported report cannot bless runtime
+  ---
+  duration_ms: 45.54772
+  type: 'test'
+  ...
+# Subtest: digest and target bindings reject mismatched observations
+ok 43 - digest and target bindings reject mismatched observations
+  ---
+  duration_ms: 90.144149
+  type: 'test'
+  ...
+# Subtest: observer deny is incomplete and recorded
+ok 44 - observer deny is incomplete and recorded
+  ---
+  duration_ms: 69.099505
+  type: 'test'
+  ...
+# Subtest: replay and conflict are rejected without trusting fake evidence
+ok 45 - replay and conflict are rejected without trusting fake evidence
+  ---
+  duration_ms: 105.888314
+  type: 'test'
+  ...
+# Subtest: stale observation cannot replace newer chronology
+ok 46 - stale observation cannot replace newer chronology
+  ---
+  duration_ms: 62.605268
+  type: 'test'
+  ...
+# Subtest: schemaVersion 1 reports without optional fields remain compatible
+ok 47 - schemaVersion 1 reports without optional fields remain compatible
+  ---
+  duration_ms: 64.995623
+  type: 'test'
+  ...
+# Subtest: diff reports added, removed, changed and unchanged checks
+ok 48 - diff reports added, removed, changed and unchanged checks
+  ---
+  duration_ms: 82.872083
+  type: 'test'
+  ...
+# Subtest: executor requires a matching explicit grant
+ok 49 - executor requires a matching explicit grant
+  ---
+  duration_ms: 142.316197
+  type: 'test'
+  ...
+# Subtest: executor rejects a subject change between plan and run
+ok 50 - executor rejects a subject change between plan and run
+  ---
+  duration_ms: 61.0061
+  type: 'test'
+  ...
+# Subtest: executor policy denies actions and excessive resources
+ok 51 - executor policy denies actions and excessive resources
+  ---
+  duration_ms: 87.350379
+  type: 'test'
+  ...
+# Subtest: fake executor produces bound observations and cleanup
+ok 52 - fake executor produces bound observations and cleanup
+  ---
+  duration_ms: 53.315847
+  type: 'test'
+  ...
+# Subtest: timeout stops execution and invokes cleanup
+ok 53 - timeout stops execution and invokes cleanup
+  ---
+  duration_ms: 75.447226
+  type: 'test'
+  ...
+# Subtest: cancellation stops execution and invokes cleanup
+ok 54 - cancellation stops execution and invokes cleanup
+  ---
+  duration_ms: 103.820922
+  type: 'test'
+  ...
+# Subtest: JSONL timeout rejects the request and frees the queue
+ok 55 - JSONL timeout rejects the request and frees the queue
+  ---
+  duration_ms: 11.758141
+  type: 'test'
+  ...
+# Subtest: JSONL cancellation aborts the active request
+ok 56 - JSONL cancellation aborts the active request
+  ---
+  duration_ms: 0.834738
+  type: 'test'
+  ...
+# Subtest: JSONL bounded queue rejects excess work
+ok 57 - JSONL bounded queue rejects excess work
+  ---
+  duration_ms: 20.102695
+  type: 'test'
+  ...
+# Subtest: malformed ELF section offsets produce a report instead of an exception
+ok 58 - malformed ELF section offsets produce a report instead of an exception
+  ---
+  duration_ms: 76.721735
+  type: 'test'
+  ...
+# Subtest: stable canonical serialization handles undefined values
+ok 59 - stable canonical serialization handles undefined values
+  ---
+  duration_ms: 0.682091
+  type: 'test'
+  ...
+# Subtest: SBOM contains CycloneDX root, dependencies and deterministic metadata
+ok 60 - SBOM contains CycloneDX root, dependencies and deterministic metadata
+  ---
+  duration_ms: 162.220601
+  type: 'test'
+  ...
+# Subtest: SBOM CLI emits machine-readable JSON
+ok 61 - SBOM CLI emits machine-readable JSON
+  ---
+  duration_ms: 287.795908
+  type: 'test'
+  ...
+# Subtest: SOURCE_DATE_EPOCH makes inspection reports reproducible
+ok 62 - SOURCE_DATE_EPOCH makes inspection reports reproducible
+  ---
+  duration_ms: 69.582221
+  type: 'test'
+  ...
+# Subtest: invalid SOURCE_DATE_EPOCH is rejected explicitly
+ok 63 - invalid SOURCE_DATE_EPOCH is rejected explicitly
+  ---
+  duration_ms: 38.874562
+  type: 'test'
+  ...
+# Subtest: agent summary respects UTF-8 byte budget and remains valid JSON
+ok 64 - agent summary respects UTF-8 byte budget and remains valid JSON
+  ---
+  duration_ms: 1.506532
+  type: 'test'
+  ...
+# Subtest: agent summary is deterministic and prioritizes blockers
+ok 65 - agent summary is deterministic and prioritizes blockers
+  ---
+  duration_ms: 0.260384
+  type: 'test'
+  ...
+1..65
+# tests 65
+# suites 0
+# pass 65
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3594.546618
+
+$ /usr/bin/node oracle/oracle.mjs
+ exit=0
+
+$ /usr/bin/node scripts/fuzz.mjs
+ exit=0
+{
+  "schemaVersion": 1,
+  "generatedAt": "1970-01-01T00:00:00.000Z",
+  "seed": "0x12345678",
+  "iterations": 500,
+  "expectedOutcomes": 500,
+  "unexpectedErrors": 0,
+  "unexpected": [],
+  "node": "v22.24.0",
+  "platform": "linux"
+}
 
 $ unzip -q <repo>/release/ArtifactPilot-v1.0.0-dist.zip -d <tmp>/clean-dist
  exit=0
@@ -807,11 +967,12 @@ artifactpilot-1.0.0.tgz
 npm notice
 npm notice 📦  artifactpilot@1.0.0
 npm notice Tarball Contents
-npm notice 2.5kB INTEGRATION.md
+npm notice 5.5kB AUDIT.md
+npm notice 3.7kB INTEGRATION.md
 npm notice 1.1kB LICENSE
-npm notice 2.4kB LIMITATIONS.md
-npm notice 5.0kB README.md
-npm notice 3.0kB THREAT-MODEL.md
+npm notice 3.0kB LIMITATIONS.md
+npm notice 5.5kB README.md
+npm notice 3.5kB THREAT-MODEL.md
 npm notice 572B dist/adapters/apk.d.ts
 npm notice 654B dist/adapters/apk.d.ts.map
 npm notice 8.0kB dist/adapters/apk.js
@@ -842,12 +1003,16 @@ npm notice 6.5kB dist/adapters/web.js
 npm notice 6.9kB dist/adapters/web.js.map
 npm notice 177B dist/adapters/zip.d.ts
 npm notice 236B dist/adapters/zip.d.ts.map
-npm notice 5.0kB dist/adapters/zip.js
-npm notice 4.8kB dist/adapters/zip.js.map
+npm notice 5.1kB dist/adapters/zip.js
+npm notice 5.0kB dist/adapters/zip.js.map
+npm notice 1.1kB dist/attestation.d.ts
+npm notice 1.2kB dist/attestation.d.ts.map
+npm notice 6.7kB dist/attestation.js
+npm notice 6.9kB dist/attestation.js.map
 npm notice 117B dist/cli.d.ts
 npm notice 166B dist/cli.d.ts.map
-npm notice 8.6kB dist/cli.js
-npm notice 9.4kB dist/cli.js.map
+npm notice 9.9kB dist/cli.js
+npm notice 10.7kB dist/cli.js.map
 npm notice 284B dist/diff.d.ts
 npm notice 292B dist/diff.d.ts.map
 npm notice 2.2kB dist/diff.js
@@ -861,21 +1026,21 @@ npm notice 278B dist/evaluate.d.ts.map
 npm notice 16.5kB dist/evaluate.js
 npm notice 18.3kB dist/evaluate.js.map
 npm notice 300B dist/executor.d.ts
-npm notice 325B dist/executor.d.ts.map
-npm notice 3.5kB dist/executor.js
-npm notice 3.3kB dist/executor.js.map
+npm notice 326B dist/executor.d.ts.map
+npm notice 5.2kB dist/executor.js
+npm notice 4.9kB dist/executor.js.map
 npm notice 636B dist/fake-host.d.ts
 npm notice 678B dist/fake-host.d.ts.map
 npm notice 2.5kB dist/fake-host.js
 npm notice 2.5kB dist/fake-host.js.map
-npm notice 575B dist/index.d.ts
-npm notice 565B dist/index.d.ts.map
-npm notice 540B dist/index.js
-npm notice 540B dist/index.js.map
+npm notice 869B dist/index.d.ts
+npm notice 799B dist/index.d.ts.map
+npm notice 643B dist/index.js
+npm notice 636B dist/index.js.map
 npm notice 201B dist/inspect.d.ts
 npm notice 242B dist/inspect.d.ts.map
-npm notice 3.7kB dist/inspect.js
-npm notice 3.6kB dist/inspect.js.map
+npm notice 3.8kB dist/inspect.js
+npm notice 3.7kB dist/inspect.js.map
 npm notice 596B dist/jsonl.d.ts
 npm notice 733B dist/jsonl.d.ts.map
 npm notice 5.3kB dist/jsonl.js
@@ -888,10 +1053,14 @@ npm notice 1.1kB dist/report.d.ts
 npm notice 1.2kB dist/report.d.ts.map
 npm notice 2.8kB dist/report.js
 npm notice 3.1kB dist/report.js.map
-npm notice 259B dist/schemas.d.ts
+npm notice 824B dist/sbom.d.ts
+npm notice 934B dist/sbom.d.ts.map
+npm notice 3.7kB dist/sbom.js
+npm notice 4.3kB dist/sbom.js.map
+npm notice 306B dist/schemas.d.ts
 npm notice 175B dist/schemas.d.ts.map
-npm notice 234B dist/schemas.js
-npm notice 258B dist/schemas.js.map
+npm notice 281B dist/schemas.js
+npm notice 282B dist/schemas.js.map
 npm notice 562B dist/subject.d.ts
 npm notice 635B dist/subject.d.ts.map
 npm notice 3.0kB dist/subject.js
@@ -904,8 +1073,8 @@ npm notice 202B dist/targets.d.ts
 npm notice 260B dist/targets.d.ts.map
 npm notice 2.4kB dist/targets.js
 npm notice 2.2kB dist/targets.js.map
-npm notice 5.9kB dist/types.d.ts
-npm notice 6.3kB dist/types.d.ts.map
+npm notice 6.2kB dist/types.d.ts
+npm notice 6.7kB dist/types.d.ts.map
 npm notice 66B dist/types.js
 npm notice 141B dist/types.js.map
 npm notice 358B dist/utils/ar.d.ts
@@ -926,12 +1095,12 @@ npm notice 488B dist/utils/crc32.js
 npm notice 837B dist/utils/crc32.js.map
 npm notice 224B dist/utils/crypto.d.ts
 npm notice 283B dist/utils/crypto.d.ts.map
-npm notice 659B dist/utils/crypto.js
-npm notice 977B dist/utils/crypto.js.map
+npm notice 669B dist/utils/crypto.js
+npm notice 987B dist/utils/crypto.js.map
 npm notice 613B dist/utils/elf.d.ts
-npm notice 699B dist/utils/elf.d.ts.map
-npm notice 6.1kB dist/utils/elf.js
-npm notice 7.5kB dist/utils/elf.js.map
+npm notice 698B dist/utils/elf.d.ts.map
+npm notice 6.2kB dist/utils/elf.js
+npm notice 7.7kB dist/utils/elf.js.map
 npm notice 365B dist/utils/paths.d.ts
 npm notice 403B dist/utils/paths.d.ts.map
 npm notice 1.4kB dist/utils/paths.js
@@ -948,26 +1117,32 @@ npm notice 271B dist/utils/tar.d.ts
 npm notice 351B dist/utils/tar.d.ts.map
 npm notice 2.5kB dist/utils/tar.js
 npm notice 2.8kB dist/utils/tar.js.map
+npm notice 282B dist/utils/time.d.ts
+npm notice 321B dist/utils/time.d.ts.map
+npm notice 845B dist/utils/time.js
+npm notice 909B dist/utils/time.js.map
 npm notice 1.1kB dist/utils/zip.d.ts
 npm notice 1.1kB dist/utils/zip.d.ts.map
 npm notice 9.8kB dist/utils/zip.js
 npm notice 10.1kB dist/utils/zip.js.map
 npm notice 1.2kB package.json
+npm notice 928B schemas/attestation.schema.json
 npm notice 1.7kB schemas/check.schema.json
 npm notice 1.8kB schemas/evaluation.schema.json
 npm notice 1.5kB schemas/evidence.schema.json
 npm notice 733B schemas/policy.schema.json
 npm notice 1.7kB schemas/report.schema.json
+npm notice 1.6kB schemas/sbom.schema.json
 npm notice 666B schemas/subject.schema.json
 npm notice Tarball Details
 npm notice name: artifactpilot
 npm notice version: 1.0.0
 npm notice filename: artifactpilot-1.0.0.tgz
-npm notice package size: 75.3 kB
-npm notice unpacked size: 361.2 kB
-npm notice shasum: 19c0bef3bb7d7858e679eddfd7ef7bb7ff7136b9
-npm notice integrity: sha512-u04zTRfX1sgD7[...]TFvuoCKJelGRQ==
-npm notice total files: 152
+npm notice package size: 86.4 kB
+npm notice unpacked size: 408.1 kB
+npm notice shasum: 6012613d3c758abaf05cf252e6883b696461aa88
+npm notice integrity: sha512-JbGYQsrO/EUfH[...]9/mVjKQ81pYfw==
+npm notice total files: 167
 npm notice
 
 $ npm install --ignore-scripts <tmp>/pack/artifactpilot-1.0.0.tgz
@@ -979,7 +1154,7 @@ found 0 vulnerabilities
 
 $ /usr/bin/node index.mjs
  exit=0
-{"schemaVersion":1,"kind":"unknown"}
+{"schemaVersion":1,"kind":"unknown","sbom":"CycloneDX"}
 
 $ <tmp>/consumer/node_modules/.bin/artifactpilot doctor
  exit=0
@@ -993,16 +1168,16 @@ artifactpilot-external-consumer-1.0.0.tgz
 npm notice
 npm notice 📦  artifactpilot-external-consumer@1.0.0
 npm notice Tarball Contents
-npm notice 306B index.mjs
-npm notice 164B index.ts
+npm notice 493B index.mjs
+npm notice 417B index.ts
 npm notice 244B package.json
 npm notice Tarball Details
 npm notice name: artifactpilot-external-consumer
 npm notice version: 1.0.0
 npm notice filename: artifactpilot-external-consumer-1.0.0.tgz
-npm notice package size: 499 B
-npm notice unpacked size: 714 B
-npm notice shasum: ba0560b46f64938d698b8a3e6cf1f2159b5959a1
-npm notice integrity: sha512-HHqVE/eS11J4n[...]PWgmr5I6q+ksQ==
+npm notice package size: 648 B
+npm notice unpacked size: 1.2 kB
+npm notice shasum: 1459a38b2cda79b251fd16576a9ac4e73447045c
+npm notice integrity: sha512-w9F9Sf6di1/tc[...]q+peSityYm2aw==
 npm notice total files: 3
 npm notice

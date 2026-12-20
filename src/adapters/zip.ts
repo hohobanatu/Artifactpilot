@@ -25,7 +25,7 @@ export async function inspectZip(input: AdapterInput): Promise<AdapterResult> {
   const identity = makeCheck({
     kind: 'zip', stage: 'identity', status: 'passed', reasonCode: 'zip_identity_present', scope: 'zip_directory', target, subject,
     summary: `ZIP with ${info.entries.length} entries`,
-    details: { entries: info.entries.length, zip64: info.zip64, commentPresent: info.comment.length > 0, offsetDelta: info.offsetDelta, apkSigningBlock: info.apkSigningBlock },
+    details: { entries: info.entries.length, files: info.entries.map((entry) => ({ name: entry.name, bytes: entry.uncompressedSize, crc32: entry.crc32 })), zip64: info.zip64, commentPresent: info.comment.length > 0, offsetDelta: info.offsetDelta, apkSigningBlock: info.apkSigningBlock },
   });
   const structure = makeCheck({
     kind: 'zip', stage: 'structure', status: safety.status, reasonCode: safety.reason, scope: 'central_local_crc_and_safety', target, subject,

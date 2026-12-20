@@ -2,6 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { loadFile } from './subject.js';
 import { resolveTarget } from './targets.js';
+import { observationTime } from './utils/time.js';
 import { finalizeReport, localEvent, remediationFor, reportId } from './report.js';
 import { inspectDeb } from './adapters/deb.js';
 import { inspectApk } from './adapters/apk.js';
@@ -28,7 +29,7 @@ export async function inspectArtifact(input: InspectOptions | string): Promise<A
       data: new Uint8Array(),
       target,
       jobNonce: options.jobNonce ?? `local:${tree.subject.sha256}`,
-      now: options.now ?? new Date().toISOString(),
+      now: observationTime(options.now, options.sourceDateEpoch),
       maxBytes,
       webFiles: tree.files,
       webUnsafe: tree.unsafe,
@@ -40,7 +41,7 @@ export async function inspectArtifact(input: InspectOptions | string): Promise<A
       data: loaded.data,
       target,
       jobNonce: options.jobNonce ?? `local:${loaded.subject.sha256}`,
-      now: options.now ?? new Date().toISOString(),
+      now: observationTime(options.now, options.sourceDateEpoch),
       maxBytes,
     };
   }

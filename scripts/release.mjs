@@ -72,20 +72,21 @@ await run('npm', ['run', 'build']);
 await run('npm', ['test']);
 await run(process.execPath, ['oracle/oracle.mjs']);
 await run(process.execPath, ['scripts/benchmark.mjs']);
+await run(process.execPath, ['scripts/fuzz.mjs']);
 
 const sourceFiles = (await collect(repository, repository, new Set(['.git', 'node_modules', 'dist', 'release']))).filter((file) => {
   const first = file.name.split('/')[0];
   if (['.git', 'node_modules', 'dist', 'release', 'fixtures'].includes(first) && !(first === 'fixtures' && file.name === 'fixtures/generate.mjs')) return false;
   if (first === 'oracle' && !['oracle/oracle.mjs'].includes(file.name)) return false;
-  if (first === 'scripts' && !['scripts/benchmark.mjs', 'scripts/release.mjs'].includes(file.name)) return false;
-  return !['scripts/benchmark-results.json'].includes(file.name);
+  if (first === 'scripts' && !['scripts/benchmark.mjs', 'scripts/fuzz.mjs', 'scripts/release.mjs'].includes(file.name)) return false;
+  return !['scripts/benchmark-results.json', 'scripts/fuzz-results.json'].includes(file.name);
 });
 const sourceArchive = path.join(releaseDirectory, 'ArtifactPilot-v1.0.0-source.zip');
 await makeZip(sourceArchive, sourceFiles);
 
 const distFiles = [];
 for (const name of ['dist', 'schemas']) distFiles.push(...await collect(path.join(repository, name), repository));
-for (const name of ['package.json', 'package-lock.json', 'README.md', 'LIMITATIONS.md', 'THREAT-MODEL.md', 'INTEGRATION.md', 'LICENSE']) {
+for (const name of ['package.json', 'package-lock.json', 'README.md', 'AUDIT.md', 'LIMITATIONS.md', 'THREAT-MODEL.md', 'INTEGRATION.md', 'LICENSE']) {
   distFiles.push({ name, data: await fs.readFile(path.join(repository, name)) });
 }
 const distArchive = path.join(releaseDirectory, 'ArtifactPilot-v1.0.0-dist.zip');
@@ -97,6 +98,7 @@ await run('npm', ['ci', '--ignore-scripts'], cleanSource);
 await run('npm', ['run', 'build'], cleanSource);
 await run('npm', ['test'], cleanSource);
 await run(process.execPath, ['oracle/oracle.mjs'], cleanSource);
+await run(process.execPath, ['scripts/fuzz.mjs'], cleanSource);
 
 const cleanDist = path.join(temporary, 'clean-dist');
 await extract(distArchive, cleanDist);
@@ -111,8 +113,8 @@ await fs.mkdir(consumer, { recursive: true });
 await fs.writeFile(path.join(consumer, 'package.json'), JSON.stringify({ name: 'artifactpilot-external-consumer', version: '1.0.0', private: true, type: 'module', files: ['index.mjs', 'index.ts'] }, null, 2));
 await run('npm', ['install', '--ignore-scripts', path.join(packDestination, tarball)], consumer);
 await fs.writeFile(path.join(consumer, 'synthetic.bin'), 'external consumer synthetic bytes');
-await fs.writeFile(path.join(consumer, 'index.mjs'), `import { inspectArtifact, schemaVersion } from 'artifactpilot';\nconst report = await inspectArtifact({ path: 'synthetic.bin' });\nif (schemaVersion !== 1 || report.subject.kind !== 'unknown') throw new Error('ESM consumer failed');\nconsole.log(JSON.stringify({ schemaVersion, kind: report.subject.kind }));\n`);
-await fs.writeFile(path.join(consumer, 'index.ts'), `import { inspectArtifact, type ArtifactReport } from 'artifactpilot';\nconst report: ArtifactReport = await inspectArtifact({ path: 'synthetic.bin' });\nvoid report;\n`);
+await fs.writeFile(path.join(consumer, 'index.mjs'), `import { inspectArtifact, schemaVersion, createSbom, verifyAttestation } from 'artifactpilot';\nconst report = await inspectArtifact({ path: 'synthetic.bin' });\nif (schemaVersion !== 1 || report.subject.kind !== 'unknown') throw new Error('ESM consumer failed');\nif (createSbom(report).bomFormat !== 'CycloneDX' || typeof verifyAttestation !== 'function') throw new Error('Enhanced exports failed');\nconsole.log(JSON.stringify({ schemaVersion, kind: report.subject.kind, sbom: 'CycloneDX' }));\n`);
+await fs.writeFile(path.join(consumer, 'index.ts'), `import { inspectArtifact, createSbom, verifyAttestation, type ArtifactReport, type SbomReport, type AttestationResult } from 'artifactpilot';\nconst report: ArtifactReport = await inspectArtifact({ path: 'synthetic.bin' });\nconst sbom: SbomReport = createSbom(report);\nconst attestationType: AttestationResult['type'] = 'attestation-verification';\nvoid report;\nvoid sbom;\nvoid verifyAttestation;\nvoid attestationType;\n`);
 await fs.writeFile(path.join(consumer, 'tsconfig.json'), JSON.stringify({ compilerOptions: { target: 'ES2022', module: 'NodeNext', moduleResolution: 'NodeNext', strict: true, noEmit: true, skipLibCheck: true }, include: ['index.ts'] }, null, 2));
 await run(process.execPath, ['index.mjs'], consumer);
 await run(path.join(consumer, 'node_modules', '.bin', 'artifactpilot'), ['doctor'], consumer);
@@ -147,11 +149,12 @@ const cleanVerification = {
 await fs.writeFile(path.join(releaseDirectory, 'clean-verification.log'), JSON.stringify(cleanVerification, null, 2) + '\n');
 const results = {
   schemaVersion: 1,
-  generatedAt: new Date().toISOString(),
+  generatedAt: process.env.SOURCE_DATE_EPOCH ? new Date(Number(process.env.SOURCE_DATE_EPOCH) * 1000).toISOString() : new Date().toISOString(),
   node: process.version,
   platform: process.platform,
   architecture: process.arch,
   oracle: oracleResults.summary,
+  fuzz: JSON.parse(await fs.readFile(path.join(repository, 'scripts', 'fuzz-results.json'), 'utf8')),
   benchmark: benchmarkResults.artifacts,
   cleanVerification,
   consumer: consumerResults,
@@ -163,7 +166,7 @@ await fs.writeFile(path.join(releaseDirectory, 'results.json'), JSON.stringify(r
 await fs.writeFile(path.join(releaseDirectory, 'verification.log'), log.join('\n'));
 
 const evidenceFiles = [];
-for (const name of ['oracle/results.json', 'oracle/verification.log', 'scripts/benchmark-results.json', 'release/results.json', 'release/verification.log', 'release/consumer-results.json', 'release/clean-verification.log']) {
+for (const name of ['oracle/results.json', 'oracle/verification.log', 'scripts/benchmark-results.json', 'scripts/fuzz-results.json', 'release/results.json', 'release/verification.log', 'release/consumer-results.json', 'release/clean-verification.log']) {
   evidenceFiles.push({ name, data: await fs.readFile(path.join(repository, name)) });
 }
 const evidenceArchive = path.join(releaseDirectory, 'ArtifactPilot-v1.0.0-evidence.zip');

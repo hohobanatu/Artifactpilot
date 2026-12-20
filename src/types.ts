@@ -160,6 +160,7 @@ export interface InspectOptions {
   maxBytes?: number;
   summaryBytes?: number;
   now?: string;
+  sourceDateEpoch?: string | number;
 }
 
 export interface EvaluateRequest {
@@ -202,6 +203,17 @@ export interface HostEvidenceHost {
   priorEvents?: EvidenceEvent[];
 }
 
+export interface ExecutionPolicy {
+  maxBytes?: number;
+  maxEntries?: number;
+  maxSteps?: number;
+  maxCpuMs?: number;
+  maxMemoryBytes?: number;
+  timeoutMs?: number;
+  allowedActions?: PlanStep['action'][];
+  network?: 'none';
+}
+
 export interface ExecutionGrant {
   jobNonce: string;
   targetId: string;
@@ -210,6 +222,7 @@ export interface ExecutionGrant {
   sandboxId: string;
   stages: CheckStage[];
   verifySubject?: (expected: { targetId: string; sha256: string }) => Promise<boolean> | boolean;
+  policy?: ExecutionPolicy;
 }
 
 export interface ExecutionContext {

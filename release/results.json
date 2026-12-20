@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T18:59:58.779Z",
+  "generatedAt": "1970-01-01T00:00:00.000Z",
   "node": "v22.24.0",
   "platform": "linux",
   "architecture": "x64",
   "oracle": {
-    "total": 75,
-    "passed": 75,
+    "total": 79,
+    "passed": 79,
     "failed": 0,
     "unknowns": 0,
     "survivedMutations": 0,
@@ -68,8 +68,8 @@
         "unknowns": 0
       },
       "cli": {
-        "total": 11,
-        "passed": 11,
+        "total": 15,
+        "passed": 15,
         "failed": 0,
         "falsePositives": 0,
         "falseNegatives": 0,
@@ -93,28 +93,39 @@
       }
     }
   },
+  "fuzz": {
+    "schemaVersion": 1,
+    "generatedAt": "1970-01-01T00:00:00.000Z",
+    "seed": "0x12345678",
+    "iterations": 500,
+    "expectedOutcomes": 500,
+    "unexpectedErrors": 0,
+    "unexpected": [],
+    "node": "v22.24.0",
+    "platform": "linux"
+  },
   "benchmark": {
     "small": {
       "path": "valid.deb",
       "bytes": 694,
       "coldMs": {
-        "p50": 10.264755,
-        "p95": 10.264755
+        "p50": 9.709055,
+        "p95": 9.709055
       },
       "warmMs": {
-        "p50": 1.237312,
-        "p95": 1.533223
+        "p50": 1.33562,
+        "p95": 1.618791
       },
       "allMs": [
-        10.264755,
-        1.533223,
-        1.385795,
-        1.01444,
-        1.237312,
-        0.890077
+        9.709055,
+        1.579278,
+        1.618791,
+        1.174815,
+        1.33562,
+        1.080423
       ],
       "rssBytes": {
-        "p50": 55214080,
+        "p50": 55083008,
         "p95": 55214080,
         "last": 55214080
       },
@@ -124,25 +135,25 @@
       "path": "large-synthetic.zip",
       "bytes": 4194420,
       "coldMs": {
-        "p50": 53.152307,
-        "p95": 53.152307
+        "p50": 54.755215,
+        "p95": 54.755215
       },
       "warmMs": {
-        "p50": 52.373893,
-        "p95": 53.509321
+        "p50": 50.869445,
+        "p95": 53.058402
       },
       "allMs": [
-        53.152307,
-        52.373893,
-        53.411557,
-        50.175362,
-        53.509321,
-        50.012782
+        54.755215,
+        50.011478,
+        51.090805,
+        53.058402,
+        50.869445,
+        48.495189
       ],
       "rssBytes": {
         "p50": 67665920,
-        "p95": 80117760,
-        "last": 80117760
+        "p95": 80248832,
+        "last": 80248832
       },
       "externalToolCalls": 0
     }
@@ -193,6 +204,11 @@
         "exitCode": 0
       },
       {
+        "command": "/usr/bin/node scripts/fuzz.mjs",
+        "cwd": "<repo>",
+        "exitCode": 0
+      },
+      {
         "command": "unzip -q <repo>/release/ArtifactPilot-v1.0.0-source.zip -d <tmp>/clean-source",
         "cwd": "<repo>",
         "exitCode": 0
@@ -214,6 +230,11 @@
       },
       {
         "command": "/usr/bin/node oracle/oracle.mjs",
+        "cwd": "<tmp>/clean-source",
+        "exitCode": 0
+      },
+      {
+        "command": "/usr/bin/node scripts/fuzz.mjs",
         "cwd": "<tmp>/clean-source",
         "exitCode": 0
       },

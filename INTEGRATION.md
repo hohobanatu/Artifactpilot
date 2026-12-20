@@ -58,3 +58,28 @@ export async function verify({ artifactPath, executor, approval }) {
 ```
 
 The executor is intentionally not implemented by ArtifactPilot. The included `createFakeHost` is useful for tests but must not be marked `trusted: true` for a real acceptance decision. See `examples/external-host.mjs` for a runnable fake-host adapter demonstration.
+
+## Execution policy
+
+Add an optional `policy` to the host grant to constrain actions and resources:
+
+```js
+const grant = {
+  policy: {
+    maxBytes: 64 * 1024 * 1024,
+    maxEntries: 4096,
+    maxSteps: 16,
+    maxCpuMs: 30000,
+    maxMemoryBytes: 512 * 1024 * 1024,
+    timeoutMs: 30000,
+    allowedActions: ['simulate_dependencies', 'install', 'launch', 'smoke', 'uninstall'],
+    network: 'none',
+  },
+};
+```
+
+ArtifactPilot validates the policy and clamps step timeouts. The trusted executor must enforce CPU, memory, filesystem, process, and network limits; these cannot be enforced by an in-process JavaScript library alone.
+
+## Offline provenance and SBOM
+
+`createSbom(report)` emits a CycloneDX 1.6 JSON document. `verifyAttestation({ envelope, subject, trustAnchors, allowedPredicateTypes })` verifies a DSSE envelope using explicit Ed25519 public-key trust anchors, the DSSE PAE, an in-toto subject SHA-256 match, and a predicate allowlist. The CLI equivalents are `artifactpilot sbom` and `artifactpilot verify-attestation`. Provenance verification is supply-chain evidence only; it does not replace trusted runtime observations or an acceptance policy.

@@ -5,6 +5,8 @@ import { inspectArtifact } from './inspect.js';
 import { planVerification } from './plan.js';
 import { evaluateEvidence } from './evaluate.js';
 import { diffReports } from './diff.js';
+import { createSbom } from './sbom.js';
+import { verifyAttestation, type DsseEnvelope, type TrustAnchor } from './attestation.js';
 import { ArtifactPilotError, errorReport } from './errors.js';
 import { runJsonl } from './jsonl.js';
 import { targetPresets } from './targets.js';
@@ -54,7 +56,7 @@ function throwIfAborted(signal?: AbortSignal): void {
 
 async function runCommand(command: string, args: Record<string, unknown>, signal?: AbortSignal): Promise<CommandResult> {
   throwIfAborted(signal);
-  if (command === 'inspect' || command === 'plan') {
+  if (command === 'inspect' || command === 'plan' || command === 'sbom') {
     const options: InspectOptions = {
       path: requiredString(args.path, 'path'),
       ...(args.target !== undefined ? { target: args.target as Target } : {}),
@@ -62,12 +64,27 @@ async function runCommand(command: string, args: Record<string, unknown>, signal
       ...(args.maxBytes !== undefined ? { maxBytes: optionalNumber(args.maxBytes, 'maxBytes') } : {}),
       ...(args.summaryBytes !== undefined ? { summaryBytes: optionalNumber(args.summaryBytes, 'summaryBytes') } : {}),
       ...(args.now !== undefined ? { now: requiredString(args.now, 'now') } : {}),
+      ...(args.sourceDateEpoch !== undefined ? { sourceDateEpoch: args.sourceDateEpoch as string | number } : {}),
     };
     const inspection = await inspectArtifact(options);
     throwIfAborted(signal);
     if (command === 'inspect') return { result: inspection, exitCode: checkExit(inspection) };
+    if (command === 'sbom') return { result: createSbom(inspection), exitCode: checkExit(inspection) };
     const plan = planVerification(inspection, args.target === undefined ? inspection.target : args.target as Target);
     return { result: plan, exitCode: checkExit(plan) };
+  }
+  if (command === 'verify-attestation') {
+    const envelope = await readJson(args.envelope, 'envelope') as DsseEnvelope;
+    const report = await readJson(args.report, 'report') as ArtifactReport;
+    const anchorValue = await readJson(args.anchor, 'anchor');
+    const trustAnchors = (Array.isArray(anchorValue) ? anchorValue : [anchorValue]) as TrustAnchor[];
+    const verification = verifyAttestation({
+      envelope,
+      subject: report.subject,
+      trustAnchors,
+      ...(args.predicateType !== undefined ? { allowedPredicateTypes: [requiredString(args.predicateType, 'predicateType')] } : {}),
+    });
+    return { result: verification, exitCode: verification.exitCode };
   }
   if (command === 'evaluate') {
     const report = await readJson(args.report, 'report') as ArtifactReport;
@@ -114,7 +131,7 @@ async function runCommand(command: string, args: Record<string, unknown>, signal
     };
   }
   if (command === 'help') {
-    return { result: { schemaVersion: 1, type: 'help', commands: ['inspect', 'plan', 'evaluate', 'diff', 'doctor', 'jsonl'], jsonl: '{"id":"req-1","command":"inspect","args":{"path":"artifact.deb"}}' }, exitCode: 0 };
+    return { result: { schemaVersion: 1, type: 'help', commands: ['inspect', 'plan', 'evaluate', 'diff', 'doctor', 'sbom', 'verify-attestation', 'jsonl'], jsonl: '{"id":"req-1","command":"inspect","args":{"path":"artifact.deb"}}' }, exitCode: 0 };
   }
   throw new ArtifactPilotError('unknown_command', `Unknown command: ${command}`);
 }
@@ -135,8 +152,10 @@ function parseArgv(argv: string[]): { command: string; args: Record<string, unkn
       positionals.push(token);
     }
   }
-  if (command === 'inspect' || command === 'plan') {
+  if (command === 'inspect' || command === 'plan' || command === 'sbom') {
     if (positionals[0]) options.path = positionals[0];
+  } else if (command === 'verify-attestation') {
+    if (positionals[0]) options.envelope = positionals[0];
   } else if (command === 'evaluate') {
     if (positionals[0]) options.report = positionals[0];
   } else if (command === 'diff') {

@@ -44,6 +44,11 @@
       "exitCode": 0
     },
     {
+      "command": "/usr/bin/node scripts/fuzz.mjs",
+      "cwd": "<repo>",
+      "exitCode": 0
+    },
+    {
       "command": "unzip -q <repo>/release/ArtifactPilot-v1.0.0-source.zip -d <tmp>/clean-source",
       "cwd": "<repo>",
       "exitCode": 0
@@ -65,6 +70,11 @@
     },
     {
       "command": "/usr/bin/node oracle/oracle.mjs",
+      "cwd": "<tmp>/clean-source",
+      "exitCode": 0
+    },
+    {
+      "command": "/usr/bin/node scripts/fuzz.mjs",
       "cwd": "<tmp>/clean-source",
       "exitCode": 0
     },

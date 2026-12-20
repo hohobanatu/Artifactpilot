@@ -15,6 +15,13 @@ if (!artifactPath) {
     approvalId: 'example-approval',
     sandboxId: 'fake-sandbox',
     stages: ['dependencies', 'install', 'launch', 'smoke', 'uninstall'],
+    policy: {
+      maxBytes: 64 * 1024 * 1024,
+      maxSteps: 16,
+      timeoutMs: 30000,
+      allowedActions: ['simulate_dependencies', 'install', 'launch', 'smoke', 'uninstall'],
+      network: 'none',
+    },
   };
   await runPlanSteps(plan, harness.executor, grant);
   const evaluation = await evaluateEvidence({

@@ -49,7 +49,7 @@ async function measure(file) {
 
 const results = {
   schemaVersion: 1,
-  generatedAt: new Date().toISOString(),
+  generatedAt: process.env.SOURCE_DATE_EPOCH ? new Date(Number(process.env.SOURCE_DATE_EPOCH) * 1000).toISOString() : new Date().toISOString(),
   node: process.version,
   platform: process.platform,
   architecture: process.arch,

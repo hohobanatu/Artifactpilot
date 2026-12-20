@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T18:59:37.513Z",
+  "generatedAt": "1970-01-01T00:00:00.000Z",
   "node": "v22.24.0",
   "platform": "linux",
   "architecture": "x64",
   "summary": {
-    "total": 75,
-    "passed": 75,
+    "total": 79,
+    "passed": 79,
     "failed": 0,
     "unknowns": 0,
     "survivedMutations": 0,
@@ -68,8 +68,8 @@
         "unknowns": 0
       },
       "cli": {
-        "total": 11,
-        "passed": 11,
+        "total": 15,
+        "passed": 15,
         "failed": 0,
         "falsePositives": 0,
         "falseNegatives": 0,
@@ -584,7 +584,7 @@
       "negative": false,
       "raw": {
         "exitCode": 0,
-        "stdoutBytes": 4513,
+        "stdoutBytes": 4639,
         "stderr": ""
       }
     },
@@ -597,7 +597,7 @@
       "negative": false,
       "raw": {
         "exitCode": 0,
-        "stdoutBytes": 4513,
+        "stdoutBytes": 4639,
         "stderr": ""
       }
     },
@@ -610,7 +610,7 @@
       "negative": false,
       "raw": {
         "exitCode": 0,
-        "stdoutBytes": 4511,
+        "stdoutBytes": 4572,
         "stderr": ""
       }
     },
@@ -623,7 +623,7 @@
       "negative": true,
       "raw": {
         "exitCode": 1,
-        "stdoutBytes": 4710,
+        "stdoutBytes": 4770,
         "stderr": ""
       }
     },
@@ -636,7 +636,7 @@
       "negative": true,
       "raw": {
         "exitCode": 1,
-        "stdoutBytes": 4724,
+        "stdoutBytes": 4825,
         "stderr": ""
       }
     },
@@ -649,7 +649,7 @@
       "negative": true,
       "raw": {
         "exitCode": 1,
-        "stdoutBytes": 4753,
+        "stdoutBytes": 4864,
         "stderr": ""
       }
     },
@@ -662,7 +662,7 @@
       "negative": true,
       "raw": {
         "exitCode": 1,
-        "stdoutBytes": 4677,
+        "stdoutBytes": 4724,
         "stderr": ""
       }
     },
@@ -675,7 +675,7 @@
       "negative": false,
       "raw": {
         "exitCode": 2,
-        "stdoutBytes": 4678,
+        "stdoutBytes": 4733,
         "stderr": ""
       }
     },
@@ -688,7 +688,7 @@
       "negative": false,
       "raw": {
         "exitCode": 2,
-        "stdoutBytes": 4720,
+        "stdoutBytes": 4775,
         "stderr": ""
       }
     },
@@ -701,7 +701,7 @@
       "negative": false,
       "raw": {
         "exitCode": 2,
-        "stdoutBytes": 4725,
+        "stdoutBytes": 4790,
         "stderr": ""
       }
     },
@@ -714,7 +714,7 @@
       "negative": false,
       "raw": {
         "exitCode": 0,
-        "stdoutBytes": 5688,
+        "stdoutBytes": 5805,
         "stderr": ""
       }
     },
@@ -727,7 +727,7 @@
       "negative": true,
       "raw": {
         "exitCode": 0,
-        "stdoutBytes": 5895,
+        "stdoutBytes": 5957,
         "stderr": ""
       }
     },
@@ -936,6 +936,58 @@
       "raw": {
         "exitCode": 0,
         "stdoutBytes": 711,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "cli:sbom",
+      "adapter": "cli",
+      "expected": "CycloneDX",
+      "actual": "CycloneDX",
+      "passed": true,
+      "negative": false,
+      "raw": {
+        "exitCode": 0,
+        "stdoutBytes": 921,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "cli:reproducible",
+      "adapter": "cli",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "negative": false,
+      "raw": {
+        "exitCode": 0,
+        "stdoutBytes": 4970,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "cli:attestation-valid",
+      "adapter": "cli",
+      "expected": "passed",
+      "actual": "passed",
+      "passed": true,
+      "negative": false,
+      "raw": {
+        "exitCode": 0,
+        "stdoutBytes": 308,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "cli:attestation-tampered",
+      "adapter": "cli",
+      "expected": "signature_verification_failed",
+      "actual": "signature_verification_failed",
+      "passed": true,
+      "negative": true,
+      "raw": {
+        "exitCode": 1,
+        "stdoutBytes": 295,
         "stderr": ""
       }
     },
