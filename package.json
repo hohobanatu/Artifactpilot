@@ -13,7 +13,9 @@
     "./schemas": {
       "types": "./dist/schemas.d.ts",
       "import": "./dist/schemas.js"
-    }
+    },
+    "./schemas/*.json": "./schemas/*.json",
+    "./package.json": "./package.json"
   },
   "bin": {
     "artifactpilot": "./dist/cli.js"
@@ -29,7 +31,11 @@
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "test": "npm run build && node --test test"
+    "test": "npm run build && node --test test/*.test.mjs",
+    "fixtures": "node fixtures/generate.mjs",
+    "oracle": "npm run build && node oracle/oracle.mjs",
+    "benchmark": "npm run build && node scripts/benchmark.mjs",
+    "release": "node scripts/release.mjs"
   },
   "engines": {
     "node": ">=22"

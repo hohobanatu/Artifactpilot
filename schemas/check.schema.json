@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://artifactpilot.local/schemas/check.schema.json",
+  "title": "ArtifactPilot check",
+  "type": "object",
+  "required": ["id", "stage", "status", "reasonCode", "scope", "tool", "targetId", "subjectSha256", "evidenceRefs", "required", "trusted", "summary"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "stage": { "enum": ["identity", "structure", "dependencies", "install", "launch", "smoke", "uninstall"] },
+    "status": { "enum": ["passed", "failed", "blocked", "unknown", "stale", "not_applicable"] },
+    "reasonCode": { "type": "string", "minLength": 1 },
+    "scope": { "type": "string", "minLength": 1 },
+    "tool": {
+      "type": "object",
+      "required": ["name", "version"],
+      "properties": { "name": { "type": "string" }, "version": { "type": "string" } },
+      "additionalProperties": false
+    },
+    "targetId": { "type": "string", "minLength": 1 },
+    "subjectSha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "evidenceRefs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "source"],
+        "properties": {
+          "id": { "type": "string" },
+          "source": { "enum": ["local_inspection", "trusted_host_observation", "imported_claim"] },
+          "sha256": { "type": "string" },
+          "note": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "required": { "type": "boolean" },
+    "trusted": { "type": "boolean" },
+    "summary": { "type": "string" },
+    "details": { "type": "object" }
+  },
+  "additionalProperties": false
+}

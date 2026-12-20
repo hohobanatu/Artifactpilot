@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-20T18:59:37.730Z",
+  "node": "v22.24.0",
+  "platform": "linux",
+  "architecture": "x64",
+  "methodology": "First inspection is cold; remaining five inspections are warm in the same Node process. External tool calls are zero because core inspection uses only Node built-ins.",
+  "artifacts": {
+    "small": {
+      "path": "valid.deb",
+      "bytes": 694,
+      "coldMs": {
+        "p50": 10.264755,
+        "p95": 10.264755
+      },
+      "warmMs": {
+        "p50": 1.237312,
+        "p95": 1.533223
+      },
+      "allMs": [
+        10.264755,
+        1.533223,
+        1.385795,
+        1.01444,
+        1.237312,
+        0.890077
+      ],
+      "rssBytes": {
+        "p50": 55214080,
+        "p95": 55214080,
+        "last": 55214080
+      },
+      "externalToolCalls": 0
+    },
+    "large": {
+      "path": "large-synthetic.zip",
+      "bytes": 4194420,
+      "coldMs": {
+        "p50": 53.152307,
+        "p95": 53.152307
+      },
+      "warmMs": {
+        "p50": 52.373893,
+        "p95": 53.509321
+      },
+      "allMs": [
+        53.152307,
+        52.373893,
+        53.411557,
+        50.175362,
+        53.509321,
+        50.012782
+      ],
+      "rssBytes": {
+        "p50": 67665920,
+        "p95": 80117760,
+        "last": 80117760
+      },
+      "externalToolCalls": 0
+    }
+  },
+  "limitations": [
+    "Cold measurement is process-local, not a fresh operating-system process cold start.",
+    "Synthetic stored ZIP is used for the large artifact; no performance claim is made for other platforms."
+  ]
+}

@@ -1,0 +1,1141 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-20T18:59:37.513Z",
+  "node": "v22.24.0",
+  "platform": "linux",
+  "architecture": "x64",
+  "summary": {
+    "total": 75,
+    "passed": 75,
+    "failed": 0,
+    "unknowns": 0,
+    "survivedMutations": 0,
+    "byAdapter": {
+      "deb": {
+        "total": 14,
+        "passed": 14,
+        "failed": 0,
+        "falsePositives": 0,
+        "falseNegatives": 0,
+        "unknowns": 0
+      },
+      "apk": {
+        "total": 13,
+        "passed": 13,
+        "failed": 0,
+        "falsePositives": 0,
+        "falseNegatives": 0,
+        "unknowns": 0
+      },
+      "exe": {
+        "total": 5,
+        "passed": 5,
+        "failed": 0,
+        "falsePositives": 0,
+        "falseNegatives": 0,
+        "unknowns": 0
+      },
+      "appimage": {
+        "total": 5,
+        "passed": 5,
+        "failed": 0,
+        "falsePositives": 0,
+        "falseNegatives": 0,
+        "unknowns": 0
+      },
+      "zip": {
+        "total": 12,
+        "passed": 12,
+        "failed": 0,
+        "falsePositives": 0,
+        "falseNegatives": 0,
+        "unknowns": 0
+      },
+      "web": {
+        "total": 7,
+        "passed": 7,
+        "failed": 0,
+        "falsePositives": 0,
+        "falseNegatives": 0,
+        "unknowns": 0
+      },
+      "unknown": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "falsePositives": 0,
+        "falseNegatives": 0,
+        "unknowns": 0
+      },
+      "cli": {
+        "total": 11,
+        "passed": 11,
+        "failed": 0,
+        "falsePositives": 0,
+        "falseNegatives": 0,
+        "unknowns": 0
+      },
+      "evidence-gates": {
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "falsePositives": 0,
+        "falseNegatives": 0,
+        "unknowns": 0
+      },
+      "schema": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "falsePositives": 0,
+        "falseNegatives": 0,
+        "unknowns": 0
+      }
+    }
+  },
+  "checks": [
+    {
+      "id": "deb:valid-exit",
+      "adapter": "deb",
+      "expected": 0,
+      "actual": 0,
+      "passed": true,
+      "negative": false,
+      "raw": {
+        "exitCode": 0,
+        "stdoutBytes": 4970,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "deb:identity",
+      "adapter": "deb",
+      "expected": "passed",
+      "actual": "passed",
+      "passed": true,
+      "negative": false,
+      "raw": {
+        "exitCode": 0,
+        "stdoutBytes": 4970,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "deb:structure",
+      "adapter": "deb",
+      "expected": "passed",
+      "actual": "passed",
+      "passed": true,
+      "negative": false,
+      "raw": {
+        "exitCode": 0,
+        "stdoutBytes": 4970,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "deb:dependencies-unknown",
+      "adapter": "deb",
+      "expected": "unknown",
+      "actual": "unknown",
+      "passed": true,
+      "negative": false,
+      "raw": {
+        "exitCode": 0,
+        "stdoutBytes": 4970,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "deb:sha256",
+      "adapter": "deb",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "negative": false,
+      "raw": {
+        "exitCode": 0,
+        "stdoutBytes": 4970,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "deb:no-absolute-path",
+      "adapter": "deb",
+      "expected": false,
+      "actual": false,
+      "passed": true,
+      "negative": false,
+      "raw": {
+        "exitCode": 0,
+        "stdoutBytes": 4970,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "deb:unsafe",
+      "adapter": "deb",
+      "expected": "unsafe_data_archive_entries",
+      "actual": "unsafe_data_archive_entries",
+      "passed": true,
+      "negative": true,
+      "raw": {
+        "exitCode": 1,
+        "stdoutBytes": 5273,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "deb:missing-control",
+      "adapter": "deb",
+      "expected": "failed",
+      "actual": "failed",
+      "passed": true,
+      "negative": true,
+      "raw": {
+        "exitCode": 1,
+        "stdoutBytes": 5330,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "deb:corrupt",
+      "adapter": "deb",
+      "expected": "failed",
+      "actual": "failed",
+      "passed": true,
+      "negative": true,
+      "raw": {
+        "exitCode": 1,
+        "stdoutBytes": 5321,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "deb:xz-blocked",
+      "adapter": "deb",
+      "expected": "unsupported_compression",
+      "actual": "unsupported_compression",
+      "passed": true,
+      "negative": false,
+      "raw": {
+        "exitCode": 1,
+        "stdoutBytes": 5380,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "deb:invalid-ar",
+      "adapter": "deb",
+      "expected": "failed",
+      "actual": "failed",
+      "passed": true,
+      "negative": true,
+      "raw": {
+        "exitCode": 1,
+        "stdoutBytes": 3270,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "deb:mislabeled-apk",
+      "adapter": "deb",
+      "expected": "failed",
+      "actual": "failed",
+      "passed": true,
+      "negative": true,
+      "raw": {
+        "exitCode": 1,
+        "stdoutBytes": 3323,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "deb:unicode-path",
+      "adapter": "deb",
+      "expected": "fișier cu spații.deb",
+      "actual": "fișier cu spații.deb",
+      "passed": true,
+      "negative": false,
+      "raw": {
+        "exitCode": 0,
+        "stdoutBytes": 4981,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "deb:renamed-same-hash",
+      "adapter": "deb",
+      "expected": "c9772325579f258ab8d4764380ab6b50747d39217ad8fe708dfabbfba2badd93",
+      "actual": "c9772325579f258ab8d4764380ab6b50747d39217ad8fe708dfabbfba2badd93",
+      "passed": true,
+      "negative": false,
+      "raw": {
+        "exitCode": 0,
+        "stdoutBytes": 4981,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "apk:valid-exit",
+      "adapter": "apk",
+      "expected": 0,
+      "actual": 0,
+      "passed": true,
+      "negative": false,
+      "raw": {
+        "exitCode": 0,
+        "stdoutBytes": 5980,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "apk:package",
+      "adapter": "apk",
+      "expected": "ro.example.synthetic",
+      "actual": "ro.example.synthetic",
+      "passed": true,
+      "negative": false,
+      "raw": {
+        "exitCode": 0,
+        "stdoutBytes": 5980,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "apk:abi",
+      "adapter": "apk",
+      "expected": "arm64-v8a",
+      "actual": "arm64-v8a",
+      "passed": true,
+      "negative": false,
+      "raw": {
+        "exitCode": 0,
+        "stdoutBytes": 5980,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "apk:unsigned",
+      "adapter": "apk",
+      "expected": "no_signature_present",
+      "actual": "no_signature_present",
+      "passed": true,
+      "negative": false,
+      "raw": {
+        "exitCode": 0,
+        "stdoutBytes": 5980,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "apk:binary-manifest",
+      "adapter": "apk",
+      "expected": "ro.example.binary",
+      "actual": "ro.example.binary",
+      "passed": true,
+      "negative": false,
+      "raw": {
+        "exitCode": 0,
+        "stdoutBytes": 5955,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "apk:signed-blocked",
+      "adapter": "apk",
+      "expected": "blocked",
+      "actual": "blocked",
+      "passed": true,
+      "negative": false,
+      "raw": {
+        "exitCode": 0,
+        "stdoutBytes": 6479,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "apk:unsafe.apk",
+      "adapter": "apk",
+      "expected": "unsafe_zip_entries",
+      "actual": "unsafe_zip_entries",
+      "passed": true,
+      "negative": true,
+      "raw": {
+        "exitCode": 1,
+        "stdoutBytes": 6182,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "apk:duplicate.apk",
+      "adapter": "apk",
+      "expected": "duplicate_zip_entries",
+      "actual": "duplicate_zip_entries",
+      "passed": true,
+      "negative": true,
+      "raw": {
+        "exitCode": 1,
+        "stdoutBytes": 6202,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "apk:collision.apk",
+      "adapter": "apk",
+      "expected": "case_unicode_collisions",
+      "actual": "case_unicode_collisions",
+      "passed": true,
+      "negative": true,
+      "raw": {
+        "exitCode": 1,
+        "stdoutBytes": 6227,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "apk:corrupt.apk",
+      "adapter": "apk",
+      "expected": "crc_mismatch",
+      "actual": "crc_mismatch",
+      "passed": true,
+      "negative": true,
+      "raw": {
+        "exitCode": 1,
+        "stdoutBytes": 6155,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "apk:encrypted.apk",
+      "adapter": "apk",
+      "expected": "blocked",
+      "actual": "blocked",
+      "passed": true,
+      "negative": false,
+      "raw": {
+        "exitCode": 2,
+        "stdoutBytes": 6150,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "apk:unsupported.apk",
+      "adapter": "apk",
+      "expected": "blocked",
+      "actual": "blocked",
+      "passed": true,
+      "negative": false,
+      "raw": {
+        "exitCode": 2,
+        "stdoutBytes": 6192,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "apk:invalid",
+      "adapter": "apk",
+      "expected": "failed",
+      "actual": "failed",
+      "passed": true,
+      "negative": true,
+      "raw": {
+        "exitCode": 1,
+        "stdoutBytes": 3318,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "exe:machine",
+      "adapter": "exe",
+      "expected": "x64",
+      "actual": "x64",
+      "passed": true,
+      "negative": false,
+      "raw": {
+        "exitCode": 0,
+        "stdoutBytes": 5627,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "exe:structure",
+      "adapter": "exe",
+      "expected": "passed",
+      "actual": "passed",
+      "passed": true,
+      "negative": false,
+      "raw": {
+        "exitCode": 0,
+        "stdoutBytes": 5627,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "exe:signed-blocked",
+      "adapter": "exe",
+      "expected": "blocked",
+      "actual": "blocked",
+      "passed": true,
+      "negative": false,
+      "raw": {
+        "exitCode": 0,
+        "stdoutBytes": 5989,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "exe:truncated.exe",
+      "adapter": "exe",
+      "expected": "failed",
+      "actual": "failed",
+      "passed": true,
+      "negative": true,
+      "raw": {
+        "exitCode": 1,
+        "stdoutBytes": 3290,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "exe:invalid.exe",
+      "adapter": "exe",
+      "expected": "failed",
+      "actual": "failed",
+      "passed": true,
+      "negative": true,
+      "raw": {
+        "exitCode": 1,
+        "stdoutBytes": 3286,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "appimage:identity",
+      "adapter": "appimage",
+      "expected": "passed",
+      "actual": "passed",
+      "passed": true,
+      "negative": false,
+      "raw": {
+        "exitCode": 0,
+        "stdoutBytes": 4740,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "appimage:structure",
+      "adapter": "appimage",
+      "expected": "passed",
+      "actual": "passed",
+      "passed": true,
+      "negative": false,
+      "raw": {
+        "exitCode": 0,
+        "stdoutBytes": 4740,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "appimage:no-exec-limitation",
+      "adapter": "appimage",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "negative": false,
+      "raw": {
+        "exitCode": 0,
+        "stdoutBytes": 4740,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "appimage:indicator-blocked",
+      "adapter": "appimage",
+      "expected": "blocked",
+      "actual": "blocked",
+      "passed": true,
+      "negative": false,
+      "raw": {
+        "exitCode": 2,
+        "stdoutBytes": 5204,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "appimage:invalid",
+      "adapter": "appimage",
+      "expected": "failed",
+      "actual": "failed",
+      "passed": true,
+      "negative": true,
+      "raw": {
+        "exitCode": 1,
+        "stdoutBytes": 3431,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "zip:valid",
+      "adapter": "zip",
+      "expected": "passed",
+      "actual": "passed",
+      "passed": true,
+      "negative": false,
+      "raw": {
+        "exitCode": 0,
+        "stdoutBytes": 4513,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "zip:unicode-entry-count",
+      "adapter": "zip",
+      "expected": 2,
+      "actual": 2,
+      "passed": true,
+      "negative": false,
+      "raw": {
+        "exitCode": 0,
+        "stdoutBytes": 4513,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "zip:zip64",
+      "adapter": "zip",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "negative": false,
+      "raw": {
+        "exitCode": 0,
+        "stdoutBytes": 4511,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "zip:unsafe.zip",
+      "adapter": "zip",
+      "expected": "unsafe_zip_entries",
+      "actual": "unsafe_zip_entries",
+      "passed": true,
+      "negative": true,
+      "raw": {
+        "exitCode": 1,
+        "stdoutBytes": 4710,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "zip:duplicate.zip",
+      "adapter": "zip",
+      "expected": "duplicate_zip_entries",
+      "actual": "duplicate_zip_entries",
+      "passed": true,
+      "negative": true,
+      "raw": {
+        "exitCode": 1,
+        "stdoutBytes": 4724,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "zip:collision.zip",
+      "adapter": "zip",
+      "expected": "case_unicode_collisions",
+      "actual": "case_unicode_collisions",
+      "passed": true,
+      "negative": true,
+      "raw": {
+        "exitCode": 1,
+        "stdoutBytes": 4753,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "zip:corrupt.zip",
+      "adapter": "zip",
+      "expected": "crc_mismatch",
+      "actual": "crc_mismatch",
+      "passed": true,
+      "negative": true,
+      "raw": {
+        "exitCode": 1,
+        "stdoutBytes": 4677,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "zip:encrypted.zip",
+      "adapter": "zip",
+      "expected": "blocked",
+      "actual": "blocked",
+      "passed": true,
+      "negative": false,
+      "raw": {
+        "exitCode": 2,
+        "stdoutBytes": 4678,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "zip:unsupported.zip",
+      "adapter": "zip",
+      "expected": "blocked",
+      "actual": "blocked",
+      "passed": true,
+      "negative": false,
+      "raw": {
+        "exitCode": 2,
+        "stdoutBytes": 4720,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "zip:bomb.zip",
+      "adapter": "zip",
+      "expected": "blocked",
+      "actual": "blocked",
+      "passed": true,
+      "negative": false,
+      "raw": {
+        "exitCode": 2,
+        "stdoutBytes": 4725,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "zip:web-package",
+      "adapter": "zip",
+      "expected": "passed",
+      "actual": "passed",
+      "passed": true,
+      "negative": false,
+      "raw": {
+        "exitCode": 0,
+        "stdoutBytes": 5688,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "zip:web-missing",
+      "adapter": "zip",
+      "expected": "missing_web_references",
+      "actual": "missing_web_references",
+      "passed": true,
+      "negative": true,
+      "raw": {
+        "exitCode": 0,
+        "stdoutBytes": 5895,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "web:kind",
+      "adapter": "web",
+      "expected": "web",
+      "actual": "web",
+      "passed": true,
+      "negative": false,
+      "raw": {
+        "exitCode": 0,
+        "stdoutBytes": 5054,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "web:tree-digest",
+      "adapter": "web",
+      "expected": "d8e9d1856b404f42ea882e7b0e5261404aa5cf45b7f8770eda475d8f9301cbec",
+      "actual": "d8e9d1856b404f42ea882e7b0e5261404aa5cf45b7f8770eda475d8f9301cbec",
+      "passed": true,
+      "negative": false,
+      "raw": {
+        "exitCode": 0,
+        "stdoutBytes": 5054,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "web:unicode-path",
+      "adapter": "web",
+      "expected": "web site română",
+      "actual": "web site română",
+      "passed": true,
+      "negative": false,
+      "raw": {
+        "exitCode": 0,
+        "stdoutBytes": 5054,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "web:structure",
+      "adapter": "web",
+      "expected": "passed",
+      "actual": "passed",
+      "passed": true,
+      "negative": false,
+      "raw": {
+        "exitCode": 0,
+        "stdoutBytes": 5054,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "web:broken",
+      "adapter": "web",
+      "expected": "failed",
+      "actual": "failed",
+      "passed": true,
+      "negative": true,
+      "raw": {
+        "exitCode": 1,
+        "stdoutBytes": 5326,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "web:remote-not-followed",
+      "adapter": "web",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "negative": false,
+      "raw": {
+        "exitCode": 1,
+        "stdoutBytes": 5326,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "web:symlink-unsafe",
+      "adapter": "web",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "negative": true,
+      "raw": {
+        "exitCode": 1,
+        "stdoutBytes": 5326,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "unknown:blocked",
+      "adapter": "unknown",
+      "expected": "blocked",
+      "actual": "blocked",
+      "passed": true,
+      "negative": false,
+      "raw": {
+        "exitCode": 2,
+        "stdoutBytes": 3348,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "cli:plan-incomplete",
+      "adapter": "cli",
+      "expected": 2,
+      "actual": 2,
+      "passed": true,
+      "negative": false,
+      "raw": {
+        "exitCode": 2,
+        "stdoutBytes": 8341,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "cli:plan-steps",
+      "adapter": "cli",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "negative": false,
+      "raw": {
+        "exitCode": 2,
+        "stdoutBytes": 8341,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "cli:policy-required",
+      "adapter": "cli",
+      "expected": "acceptance_policy_required",
+      "actual": "acceptance_policy_required",
+      "passed": true,
+      "negative": false,
+      "raw": {
+        "exitCode": 2,
+        "stdoutBytes": 135,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "cli:evaluate-incomplete",
+      "adapter": "cli",
+      "expected": 2,
+      "actual": 2,
+      "passed": true,
+      "negative": false,
+      "raw": {
+        "exitCode": 2,
+        "stdoutBytes": 9610,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "cli:diff",
+      "adapter": "cli",
+      "expected": 0,
+      "actual": 0,
+      "passed": true,
+      "negative": false,
+      "raw": {
+        "exitCode": 0,
+        "stdoutBytes": 3868,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "cli:diff-unchanged",
+      "adapter": "cli",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "negative": false,
+      "raw": {
+        "exitCode": 0,
+        "stdoutBytes": 3868,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "cli:doctor-offline",
+      "adapter": "cli",
+      "expected": "not_used",
+      "actual": "not_used",
+      "passed": true,
+      "negative": false,
+      "raw": {
+        "exitCode": 0,
+        "stdoutBytes": 711,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "cli:doctor-optional-tools",
+      "adapter": "cli",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "negative": false,
+      "raw": {
+        "exitCode": 0,
+        "stdoutBytes": 711,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "cli:bad-input",
+      "adapter": "cli",
+      "expected": 3,
+      "actual": 3,
+      "passed": true,
+      "negative": true,
+      "raw": {
+        "exitCode": 3,
+        "stdoutBytes": 110,
+        "stderr": "artifactpilot: internal_error\n"
+      }
+    },
+    {
+      "id": "cli:jsonl-duplicate",
+      "adapter": "cli",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "negative": false,
+      "raw": {
+        "exitCode": 0,
+        "stdoutBytes": 871,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "cli:summary-budget",
+      "adapter": "cli",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "negative": false,
+      "raw": {
+        "exitCode": 0,
+        "stdoutBytes": 4649,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "mutation:forged-runtime-pass",
+      "adapter": "evidence-gates",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "negative": false,
+      "raw": {
+        "exitCode": 2,
+        "stdoutBytes": 9744,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "mutation:embedded-trusted-event",
+      "adapter": "evidence-gates",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "negative": false,
+      "raw": {
+        "exitCode": 2,
+        "stdoutBytes": 10844,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "mutation:imported-trusted-claim",
+      "adapter": "evidence-gates",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "negative": false,
+      "raw": {
+        "exitCode": 2,
+        "stdoutBytes": 10704,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "mutation:wrong-job-nonce",
+      "adapter": "evidence-gates",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "negative": false,
+      "raw": {
+        "exitCode": 3,
+        "stdoutBytes": 138,
+        "stderr": "artifactpilot: job_nonce_mismatch\n"
+      }
+    },
+    {
+      "id": "mutation:tampered-subject",
+      "adapter": "evidence-gates",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "negative": false,
+      "raw": {
+        "exitCode": 2,
+        "stdoutBytes": 10059,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "mutation:stale-imported-event",
+      "adapter": "evidence-gates",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "negative": false,
+      "raw": {
+        "exitCode": 2,
+        "stdoutBytes": 10692,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "schema:backwards-compatible",
+      "adapter": "schema",
+      "expected": "passed",
+      "actual": "passed",
+      "passed": true,
+      "negative": false,
+      "raw": {
+        "exitCode": 0,
+        "stdoutBytes": 8670,
+        "stderr": ""
+      }
+    }
+  ],
+  "mutationTests": [
+    {
+      "name": "forged-runtime-pass",
+      "detected": true,
+      "survived": false,
+      "raw": {
+        "exitCode": 2,
+        "error": null,
+        "status": "incomplete"
+      }
+    },
+    {
+      "name": "embedded-trusted-event",
+      "detected": true,
+      "survived": false,
+      "raw": {
+        "exitCode": 2,
+        "error": null,
+        "status": "incomplete"
+      }
+    },
+    {
+      "name": "imported-trusted-claim",
+      "detected": true,
+      "survived": false,
+      "raw": {
+        "exitCode": 2,
+        "error": null,
+        "status": "incomplete"
+      }
+    },
+    {
+      "name": "wrong-job-nonce",
+      "detected": true,
+      "survived": false,
+      "raw": {
+        "exitCode": 3,
+        "error": {
+          "code": "job_nonce_mismatch",
+          "message": "Evaluation job nonce must match the report job nonce"
+        },
+        "status": null
+      }
+    },
+    {
+      "name": "tampered-subject",
+      "detected": true,
+      "survived": false,
+      "raw": {
+        "exitCode": 2,
+        "error": null,
+        "status": "incomplete"
+      }
+    },
+    {
+      "name": "stale-imported-event",
+      "detected": true,
+      "survived": false,
+      "raw": {
+        "exitCode": 2,
+        "error": null,
+        "status": "incomplete"
+      }
+    }
+  ],
+  "falsePositives": [],
+  "falseNegatives": [],
+  "unknowns": []
+}

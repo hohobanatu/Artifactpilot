@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://artifactpilot.local/schemas/evaluation.schema.json",
+  "title": "ArtifactPilot evaluation report",
+  "type": "object",
+  "required": ["schemaVersion", "type", "id", "sourceReportId", "subject", "target", "jobNonce", "policy", "status", "exitCode", "checks", "requiredStages", "missingEvidence", "rejectedEvidence", "warnings", "remediation", "capabilitiesNeeded", "limitations", "evidence", "events"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "type": { "const": "evaluation" },
+    "id": { "type": "string", "minLength": 1 },
+    "sourceReportId": { "type": "string", "minLength": 1 },
+    "subject": { "$ref": "subject.schema.json" },
+    "target": { "type": "object" },
+    "jobNonce": { "type": "string", "minLength": 1 },
+    "policy": { "$ref": "policy.schema.json" },
+    "status": { "enum": ["passed", "failed", "incomplete"] },
+    "exitCode": { "enum": [0, 1, 2] },
+    "checks": { "type": "array", "items": { "$ref": "check.schema.json" } },
+    "requiredStages": { "type": "array" },
+    "missingEvidence": { "type": "array", "items": { "type": "string" } },
+    "rejectedEvidence": { "type": "array", "items": { "type": "string" } },
+    "warnings": { "type": "array", "items": { "type": "string" } },
+    "remediation": { "type": "array", "items": { "type": "string" } },
+    "capabilitiesNeeded": { "type": "array", "items": { "type": "string" } },
+    "limitations": { "type": "array", "items": { "type": "string" } },
+    "evidence": { "type": "array", "items": { "$ref": "evidence.schema.json" } },
+    "events": { "type": "array", "items": { "$ref": "evidence.schema.json" } },
+    "agentSummary": { "type": "object" }
+  },
+  "additionalProperties": false
+}

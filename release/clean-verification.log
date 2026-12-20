@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "cleanSourceExtraction": "passed",
+  "cleanSourceNpmCi": "passed",
+  "cleanSourceBuild": "passed",
+  "cleanSourceTests": "passed",
+  "cleanSourceOracle": "passed",
+  "cleanDistExtraction": "passed",
+  "distCliWithoutRecompiling": "passed",
+  "externalConsumer": {
+    "schemaVersion": 1,
+    "esm": "passed",
+    "cli": "passed",
+    "types": "passed",
+    "npmPack": "passed",
+    "distWithoutRecompiling": "passed",
+    "node": "v22.24.0",
+    "platform": "linux"
+  },
+  "commands": [
+    {
+      "command": "npm ci --ignore-scripts",
+      "cwd": "<repo>",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run build",
+      "cwd": "<repo>",
+      "exitCode": 0
+    },
+    {
+      "command": "npm test",
+      "cwd": "<repo>",
+      "exitCode": 0
+    },
+    {
+      "command": "/usr/bin/node oracle/oracle.mjs",
+      "cwd": "<repo>",
+      "exitCode": 0
+    },
+    {
+      "command": "/usr/bin/node scripts/benchmark.mjs",
+      "cwd": "<repo>",
+      "exitCode": 0
+    },
+    {
+      "command": "unzip -q <repo>/release/ArtifactPilot-v1.0.0-source.zip -d <tmp>/clean-source",
+      "cwd": "<repo>",
+      "exitCode": 0
+    },
+    {
+      "command": "npm ci --ignore-scripts",
+      "cwd": "<tmp>/clean-source",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run build",
+      "cwd": "<tmp>/clean-source",
+      "exitCode": 0
+    },
+    {
+      "command": "npm test",
+      "cwd": "<tmp>/clean-source",
+      "exitCode": 0
+    },
+    {
+      "command": "/usr/bin/node oracle/oracle.mjs",
+      "cwd": "<tmp>/clean-source",
+      "exitCode": 0
+    },
+    {
+      "command": "unzip -q <repo>/release/ArtifactPilot-v1.0.0-dist.zip -d <tmp>/clean-dist",
+      "cwd": "<repo>",
+      "exitCode": 0
+    },
+    {
+      "command": "/usr/bin/node <tmp>/clean-dist/dist/cli.js doctor",
+      "cwd": "<tmp>/clean-dist",
+      "exitCode": 0
+    },
+    {
+      "command": "npm pack --ignore-scripts --pack-destination <tmp>/pack",
+      "cwd": "<repo>",
+      "exitCode": 0
+    },
+    {
+      "command": "npm install --ignore-scripts <tmp>/pack/artifactpilot-1.0.0.tgz",
+      "cwd": "<tmp>/consumer",
+      "exitCode": 0
+    },
+    {
+      "command": "/usr/bin/node index.mjs",
+      "cwd": "<tmp>/consumer",
+      "exitCode": 0
+    },
+    {
+      "command": "<tmp>/consumer/node_modules/.bin/artifactpilot doctor",
+      "cwd": "<tmp>/consumer",
+      "exitCode": 0
+    },
+    {
+      "command": "<repo>/node_modules/.bin/tsc -p tsconfig.json",
+      "cwd": "<tmp>/consumer",
+      "exitCode": 0
+    },
+    {
+      "command": "npm pack --ignore-scripts --pack-destination <tmp>/pack",
+      "cwd": "<tmp>/consumer",
+      "exitCode": 0
+    }
+  ]
+}

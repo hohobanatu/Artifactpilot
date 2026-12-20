@@ -1,1 +1,11 @@
-export const schemaVersion = 1 as const;
+export { SCHEMA_VERSION as schemaVersion } from './types.js';
+export { inspectArtifact } from './inspect.js';
+export { planVerification } from './plan.js';
+export { evaluateEvidence } from './evaluate.js';
+export { diffReports } from './diff.js';
+export { runPlanSteps } from './executor.js';
+export { createFakeHost } from './fake-host.js';
+export { resolveTarget, targetPresets } from './targets.js';
+export { serializeAgentSummary } from './summary.js';
+export { ArtifactPilotError } from './errors.js';
+export type * from './types.js';

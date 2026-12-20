@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-20T18:59:58.779Z",
+  "node": "v22.24.0",
+  "platform": "linux",
+  "architecture": "x64",
+  "oracle": {
+    "total": 75,
+    "passed": 75,
+    "failed": 0,
+    "unknowns": 0,
+    "survivedMutations": 0,
+    "byAdapter": {
+      "deb": {
+        "total": 14,
+        "passed": 14,
+        "failed": 0,
+        "falsePositives": 0,
+        "falseNegatives": 0,
+        "unknowns": 0
+      },
+      "apk": {
+        "total": 13,
+        "passed": 13,
+        "failed": 0,
+        "falsePositives": 0,
+        "falseNegatives": 0,
+        "unknowns": 0
+      },
+      "exe": {
+        "total": 5,
+        "passed": 5,
+        "failed": 0,
+        "falsePositives": 0,
+        "falseNegatives": 0,
+        "unknowns": 0
+      },
+      "appimage": {
+        "total": 5,
+        "passed": 5,
+        "failed": 0,
+        "falsePositives": 0,
+        "falseNegatives": 0,
+        "unknowns": 0
+      },
+      "zip": {
+        "total": 12,
+        "passed": 12,
+        "failed": 0,
+        "falsePositives": 0,
+        "falseNegatives": 0,
+        "unknowns": 0
+      },
+      "web": {
+        "total": 7,
+        "passed": 7,
+        "failed": 0,
+        "falsePositives": 0,
+        "falseNegatives": 0,
+        "unknowns": 0
+      },
+      "unknown": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "falsePositives": 0,
+        "falseNegatives": 0,
+        "unknowns": 0
+      },
+      "cli": {
+        "total": 11,
+        "passed": 11,
+        "failed": 0,
+        "falsePositives": 0,
+        "falseNegatives": 0,
+        "unknowns": 0
+      },
+      "evidence-gates": {
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "falsePositives": 0,
+        "falseNegatives": 0,
+        "unknowns": 0
+      },
+      "schema": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "falsePositives": 0,
+        "falseNegatives": 0,
+        "unknowns": 0
+      }
+    }
+  },
+  "benchmark": {
+    "small": {
+      "path": "valid.deb",
+      "bytes": 694,
+      "coldMs": {
+        "p50": 10.264755,
+        "p95": 10.264755
+      },
+      "warmMs": {
+        "p50": 1.237312,
+        "p95": 1.533223
+      },
+      "allMs": [
+        10.264755,
+        1.533223,
+        1.385795,
+        1.01444,
+        1.237312,
+        0.890077
+      ],
+      "rssBytes": {
+        "p50": 55214080,
+        "p95": 55214080,
+        "last": 55214080
+      },
+      "externalToolCalls": 0
+    },
+    "large": {
+      "path": "large-synthetic.zip",
+      "bytes": 4194420,
+      "coldMs": {
+        "p50": 53.152307,
+        "p95": 53.152307
+      },
+      "warmMs": {
+        "p50": 52.373893,
+        "p95": 53.509321
+      },
+      "allMs": [
+        53.152307,
+        52.373893,
+        53.411557,
+        50.175362,
+        53.509321,
+        50.012782
+      ],
+      "rssBytes": {
+        "p50": 67665920,
+        "p95": 80117760,
+        "last": 80117760
+      },
+      "externalToolCalls": 0
+    }
+  },
+  "cleanVerification": {
+    "schemaVersion": 1,
+    "cleanSourceExtraction": "passed",
+    "cleanSourceNpmCi": "passed",
+    "cleanSourceBuild": "passed",
+    "cleanSourceTests": "passed",
+    "cleanSourceOracle": "passed",
+    "cleanDistExtraction": "passed",
+    "distCliWithoutRecompiling": "passed",
+    "externalConsumer": {
+      "schemaVersion": 1,
+      "esm": "passed",
+      "cli": "passed",
+      "types": "passed",
+      "npmPack": "passed",
+      "distWithoutRecompiling": "passed",
+      "node": "v22.24.0",
+      "platform": "linux"
+    },
+    "commands": [
+      {
+        "command": "npm ci --ignore-scripts",
+        "cwd": "<repo>",
+        "exitCode": 0
+      },
+      {
+        "command": "npm run build",
+        "cwd": "<repo>",
+        "exitCode": 0
+      },
+      {
+        "command": "npm test",
+        "cwd": "<repo>",
+        "exitCode": 0
+      },
+      {
+        "command": "/usr/bin/node oracle/oracle.mjs",
+        "cwd": "<repo>",
+        "exitCode": 0
+      },
+      {
+        "command": "/usr/bin/node scripts/benchmark.mjs",
+        "cwd": "<repo>",
+        "exitCode": 0
+      },
+      {
+        "command": "unzip -q <repo>/release/ArtifactPilot-v1.0.0-source.zip -d <tmp>/clean-source",
+        "cwd": "<repo>",
+        "exitCode": 0
+      },
+      {
+        "command": "npm ci --ignore-scripts",
+        "cwd": "<tmp>/clean-source",
+        "exitCode": 0
+      },
+      {
+        "command": "npm run build",
+        "cwd": "<tmp>/clean-source",
+        "exitCode": 0
+      },
+      {
+        "command": "npm test",
+        "cwd": "<tmp>/clean-source",
+        "exitCode": 0
+      },
+      {
+        "command": "/usr/bin/node oracle/oracle.mjs",
+        "cwd": "<tmp>/clean-source",
+        "exitCode": 0
+      },
+      {
+        "command": "unzip -q <repo>/release/ArtifactPilot-v1.0.0-dist.zip -d <tmp>/clean-dist",
+        "cwd": "<repo>",
+        "exitCode": 0
+      },
+      {
+        "command": "/usr/bin/node <tmp>/clean-dist/dist/cli.js doctor",
+        "cwd": "<tmp>/clean-dist",
+        "exitCode": 0
+      },
+      {
+        "command": "npm pack --ignore-scripts --pack-destination <tmp>/pack",
+        "cwd": "<repo>",
+        "exitCode": 0
+      },
+      {
+        "command": "npm install --ignore-scripts <tmp>/pack/artifactpilot-1.0.0.tgz",
+        "cwd": "<tmp>/consumer",
+        "exitCode": 0
+      },
+      {
+        "command": "/usr/bin/node index.mjs",
+        "cwd": "<tmp>/consumer",
+        "exitCode": 0
+      },
+      {
+        "command": "<tmp>/consumer/node_modules/.bin/artifactpilot doctor",
+        "cwd": "<tmp>/consumer",
+        "exitCode": 0
+      },
+      {
+        "command": "<repo>/node_modules/.bin/tsc -p tsconfig.json",
+        "cwd": "<tmp>/consumer",
+        "exitCode": 0
+      },
+      {
+        "command": "npm pack --ignore-scripts --pack-destination <tmp>/pack",
+        "cwd": "<tmp>/consumer",
+        "exitCode": 0
+      }
+    ]
+  },
+  "consumer": {
+    "schemaVersion": 1,
+    "esm": "passed",
+    "cli": "passed",
+    "types": "passed",
+    "npmPack": "passed",
+    "distWithoutRecompiling": "passed",
+    "node": "v22.24.0",
+    "platform": "linux"
+  },
+  "blocked": [
+    "Real disposable sandbox DEB lifecycle: no trusted executor configured",
+    "Trusted APK signature verification and Android emulator lifecycle",
+    "Native Windows and Wine-independent runtime proof",
+    "XZ/Zstandard/bzip2 core decoding"
+  ],
+  "partial": [
+    "Binary Android manifest metadata is limited",
+    "Cold benchmark is process-local rather than a fresh OS process cold start"
+  ],
+  "archives": [
+    "ArtifactPilot-v1.0.0-source.zip",
+    "ArtifactPilot-v1.0.0-dist.zip",
+    "ArtifactPilot-v1.0.0-evidence.zip"
+  ]
+}
