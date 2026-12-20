@@ -65,6 +65,7 @@ async function runCommand(command: string, args: Record<string, unknown>, signal
       ...(args.summaryBytes !== undefined ? { summaryBytes: optionalNumber(args.summaryBytes, 'summaryBytes') } : {}),
       ...(args.now !== undefined ? { now: requiredString(args.now, 'now') } : {}),
       ...(args.sourceDateEpoch !== undefined ? { sourceDateEpoch: args.sourceDateEpoch as string | number } : {}),
+      ...(args.timeoutMs !== undefined ? { timeoutMs: optionalNumber(args.timeoutMs, 'timeoutMs') } : {}),
     };
     const inspection = await inspectArtifact(options);
     throwIfAborted(signal);

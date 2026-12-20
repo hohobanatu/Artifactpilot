@@ -34,7 +34,7 @@ The original required named exports are `inspectArtifact`, `planVerification`, `
 ## CLI
 
 ```sh
-artifactpilot inspect artifact.deb --target ubuntu-22.04-x64
+artifactpilot inspect artifact.deb --target ubuntu-22.04-x64 --timeout-ms 30000
 artifactpilot plan artifact.deb --target ubuntu-22.04-x64
 artifactpilot evaluate plan.json --policy policy.json
 artifactpilot diff before.json after.json
@@ -86,7 +86,7 @@ npm run benchmark
 
 The independent oracle uses only the public CLI and JSON schemas. It generates synthetic valid and broken fixtures, paired controls, misleading inputs, Unicode paths, evidence mutations, and records raw outcomes in `oracle/results.json` and `oracle/verification.log`. Benchmark results are in `scripts/benchmark-results.json`, and the deterministic parser mutation suite is run with `npm run fuzz` (results in `scripts/fuzz-results.json`).
 
-Set `SOURCE_DATE_EPOCH` to a non-negative integer for reproducible inspection, SBOM, and release metadata. See [AUDIT.md](AUDIT.md) for the security/performance/documentation audit, web references, and prioritized enhancements.
+Set `SOURCE_DATE_EPOCH` to a non-negative integer for reproducible inspection, SBOM, and release metadata. Use `--timeout-ms` to bound inspection work; timeouts return exit code `2`. The [CI workflow](.github/workflows/ci.yml) tests Node 22 and 24 and verifies release hashes. See [AUDIT.md](AUDIT.md) for the security/performance/documentation audit, web references, and prioritized enhancements.
 
 ## License
 

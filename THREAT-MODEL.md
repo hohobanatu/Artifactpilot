@@ -36,7 +36,7 @@ A trusted executor must provide disposable isolation, bounded bytes/entries/CPU/
 
 ## Input and archive safety
 
-The inspector rejects links and special files at the subject root, detects changes during reads, bounds file and archive sizes, and never extracts archives into a user tree. ZIP and tar checks cover traversal, links, duplicates, case/Unicode collisions, encryption, corruption, recursion/expansion limits, and local/central inconsistencies. Reports omit absolute host paths, secrets, and raw artifact contents.
+The inspector rejects links and special files at the subject root, detects changes during reads, bounds file and archive sizes, applies cooperative inspection deadlines, and never extracts archives into a user tree. ZIP and tar checks cover traversal, links, duplicates, case/Unicode collisions, encryption, corruption, recursion/expansion limits, and local/central inconsistencies. Reports omit absolute host paths, secrets, and raw artifact contents.
 
 ## Residual risks
 

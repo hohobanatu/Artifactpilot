@@ -1,12 +1,13 @@
 import { ascii, ensureRange, u64 } from './bytes.js';
 import { fail } from '../errors.js';
+import { ensureDeadline } from './deadline.js';
 
 export interface ArEntry {
   name: string;
   data: Uint8Array;
 }
 
-export function parseAr(buffer: Uint8Array, maxEntries = 64): ArEntry[] {
+export function parseAr(buffer: Uint8Array, maxEntries = 64, deadline?: number): ArEntry[] {
   const magic = new TextDecoder('ascii').decode(buffer.subarray(0, 8));
   if (magic !== '!<arch>\n') {
     fail('not_ar', 'DEB subject does not have an ar magic header');
@@ -15,6 +16,7 @@ export function parseAr(buffer: Uint8Array, maxEntries = 64): ArEntry[] {
   const longNames: string[] = [];
   let offset = 8;
   while (offset < buffer.byteLength) {
+    ensureDeadline(deadline);
     if (offset + 60 > buffer.byteLength) {
       fail('truncated_input', 'DEB ar header is truncated');
     }

@@ -1,4 +1,5 @@
 import { u16, u32 } from './bytes.js';
+import { ensureDeadline } from './deadline.js';
 
 export interface ManifestInfo {
   package?: string;
@@ -26,7 +27,7 @@ function length16(data: Uint8Array, offset: number, littleEndian: boolean): { va
   return { value: first, next: offset + 2 };
 }
 
-function parseStringPool(data: Uint8Array, offset: number, headerSize: number, chunkSize: number): string[] {
+function parseStringPool(data: Uint8Array, offset: number, headerSize: number, chunkSize: number, deadline?: number): string[] {
   const count = u32(data, offset + 8, true);
   const flags = u32(data, offset + 16, true);
   const stringsStart = u32(data, offset + 20, true);
@@ -34,6 +35,7 @@ function parseStringPool(data: Uint8Array, offset: number, headerSize: number, c
   const offsetsStart = offset + headerSize;
   const strings: string[] = [];
   for (let index = 0; index < count; index += 1) {
+    ensureDeadline(deadline);
     const relative = u32(data, offsetsStart + index * 4, true);
     const start = offset + stringsStart + relative;
     if (start >= offset + chunkSize) {
@@ -81,12 +83,13 @@ function attributeValue(data: Uint8Array, offset: number, strings: string[]): st
   return value === 0 ? '' : `#0x${value.toString(16)}`;
 }
 
-function parseBinaryXml(data: Uint8Array): ManifestInfo {
+function parseBinaryXml(data: Uint8Array, deadline?: number): ManifestInfo {
   const result: ManifestInfo = { permissions: [], format: 'binary_xml' };
   const totalSize = u32(data, 4, true);
   let strings: string[] = [];
   let offset = u16(data, 2, true);
   while (offset + 8 <= Math.min(totalSize, data.byteLength)) {
+    ensureDeadline(deadline);
     const type = u16(data, offset, true);
     const headerSize = u16(data, offset + 2, true);
     const chunkSize = u32(data, offset + 4, true);
@@ -94,7 +97,7 @@ function parseBinaryXml(data: Uint8Array): ManifestInfo {
       break;
     }
     if (type === 0x0001) {
-      strings = parseStringPool(data, offset, headerSize, chunkSize);
+      strings = parseStringPool(data, offset, headerSize, chunkSize, deadline);
     } else if (type === 0x0102 && headerSize >= 16 && chunkSize >= 36) {
       const name = strings[u32(data, offset + 20, true)] ?? '';
       const attributeStart = u16(data, offset + 24, true);
@@ -143,9 +146,10 @@ function parseTextXml(data: Uint8Array): ManifestInfo {
   return result;
 }
 
-export function parseManifest(data: Uint8Array): ManifestInfo | null {
+export function parseManifest(data: Uint8Array, deadline?: number): ManifestInfo | null {
+  ensureDeadline(deadline);
   if (data.byteLength >= 8 && u16(data, 0, true) === 0x0003) {
-    return parseBinaryXml(data);
+    return parseBinaryXml(data, deadline);
   }
   const text = new TextDecoder('utf-8', { fatal: false }).decode(data.subarray(0, Math.min(data.byteLength, 1024 * 1024)));
   if (/^\s*<manifest\b/.test(text)) {

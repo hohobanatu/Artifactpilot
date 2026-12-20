@@ -8,6 +8,7 @@ import { extractReferences, resolveReference } from '../utils/references.js';
 import { makeCheck } from '../report.js';
 import type { AdapterInput, AdapterResult, WebFile } from './types.js';
 import { adapterResult } from './types.js';
+import { ensureDeadline } from '../utils/deadline.js';
 
 interface WebTree {
   subject: import('../types.js').Subject;
@@ -19,7 +20,7 @@ function compareText(left: string, right: string): number {
   return left < right ? -1 : left > right ? 1 : 0;
 }
 
-export async function loadWebDirectory(directoryPath: string, maxBytes: number): Promise<WebTree> {
+export async function loadWebDirectory(directoryPath: string, maxBytes: number, deadline?: number): Promise<WebTree> {
   const root = path.resolve(directoryPath);
   const rootStat = await fs.lstat(root);
   if (rootStat.isSymbolicLink() || !rootStat.isDirectory()) {
@@ -33,6 +34,7 @@ export async function loadWebDirectory(directoryPath: string, maxBytes: number):
     const entries = await fs.readdir(absoluteDirectory, { withFileTypes: true });
     entries.sort((left, right) => compareText(left.name, right.name));
     for (const entry of entries) {
+      ensureDeadline(deadline);
       const relative = relativeDirectory ? `${relativeDirectory}/${entry.name}` : entry.name;
       const absolute = path.join(root, relative);
       const stat = await fs.lstat(absolute);
@@ -67,13 +69,14 @@ export async function loadWebDirectory(directoryPath: string, maxBytes: number):
   return { subject, files, unsafe };
 }
 
-function webReferences(files: WebFile[]): { missing: string[]; invalid: string[]; remoteCount: number } {
+function webReferences(files: WebFile[], deadline?: number): { missing: string[]; invalid: string[]; remoteCount: number } {
   const names = new Set(files.map((file) => file.path));
   const missing: string[] = [];
   const invalid: string[] = [];
   let remoteCount = 0;
   const textExtensions = /\.(?:html?|css|js|mjs|cjs|svg|xml)$/i;
   for (const file of files) {
+    ensureDeadline(deadline);
     if (!textExtensions.test(file.path) || file.data.byteLength > 2 * 1024 * 1024) continue;
     const references = extractReferences(file.data);
     remoteCount += references.remote.length;
@@ -102,13 +105,14 @@ export async function inspectWeb(input: AdapterInput): Promise<AdapterResult> {
   const collisions: string[] = [];
   const collisionSeen = new Map<string, string>();
   for (const file of files) {
+    ensureDeadline(input.deadline);
     const safe = safeArchivePath(file.path);
     const key = collisionKey(safe.normalized);
     const previous = collisionSeen.get(key);
     if (previous && previous !== file.path) collisions.push(`${previous} <> ${file.path}`);
     collisionSeen.set(key, file.path);
   }
-  const references = webReferences(files);
+  const references = webReferences(files, input.deadline);
   const indexPresent = names.has('index.html');
   const identity = makeCheck({
     kind: 'web', stage: 'identity', status: 'passed', reasonCode: 'web_tree_hashed', scope: 'deterministic_static_tree', target, subject,

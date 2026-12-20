@@ -11,6 +11,7 @@
 - Web inspection does not execute project JavaScript, follow remote URLs, or prove browser behavior without a separate offline loopback host.
 - Likely glibc versions are informational. They do not prove Ubuntu 22.04, 24.04, or 26.04 compatibility and do not replace an exact target dependency check.
 - Unknown formats are reported explicitly and are not assigned a runtime plan.
+- Inspection deadlines are cooperative checks between parser operations. They do not replace hard CPU, memory, filesystem, or network isolation in a trusted executor.
 
 ## Execution boundary
 

@@ -5,8 +5,8 @@
   "platform": "linux",
   "architecture": "x64",
   "summary": {
-    "total": 79,
-    "passed": 79,
+    "total": 81,
+    "passed": 81,
     "failed": 0,
     "unknowns": 0,
     "survivedMutations": 0,
@@ -68,8 +68,8 @@
         "unknowns": 0
       },
       "cli": {
-        "total": 15,
-        "passed": 15,
+        "total": 17,
+        "passed": 17,
         "failed": 0,
         "falsePositives": 0,
         "falseNegatives": 0,
@@ -1002,6 +1002,32 @@
         "exitCode": 3,
         "stdoutBytes": 110,
         "stderr": "artifactpilot: internal_error\n"
+      }
+    },
+    {
+      "id": "cli:inspection-timeout",
+      "adapter": "cli",
+      "expected": 2,
+      "actual": 2,
+      "passed": true,
+      "negative": false,
+      "raw": {
+        "exitCode": 2,
+        "stdoutBytes": 103,
+        "stderr": "artifactpilot: timeout\n"
+      }
+    },
+    {
+      "id": "cli:timeout-error",
+      "adapter": "cli",
+      "expected": "timeout",
+      "actual": "timeout",
+      "passed": true,
+      "negative": false,
+      "raw": {
+        "exitCode": 2,
+        "stdoutBytes": 103,
+        "stderr": "artifactpilot: timeout\n"
       }
     },
     {

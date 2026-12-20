@@ -1,5 +1,6 @@
 import { ascii, octal } from './bytes.js';
 import { fail } from '../errors.js';
+import { ensureDeadline } from './deadline.js';
 
 export interface TarEntry {
   name: string;
@@ -15,12 +16,13 @@ function paxPath(data: Uint8Array): string | undefined {
   return match?.[1];
 }
 
-export function parseTar(buffer: Uint8Array, maxEntries = 4096, maxFileBytes = 64 * 1024 * 1024): TarEntry[] {
+export function parseTar(buffer: Uint8Array, maxEntries = 4096, maxFileBytes = 64 * 1024 * 1024, deadline?: number): TarEntry[] {
   const entries: TarEntry[] = [];
   let offset = 0;
   let pendingLongName: string | undefined;
   let pendingPaxPath: string | undefined;
   while (offset + 512 <= buffer.byteLength) {
+    ensureDeadline(deadline);
     const header = buffer.subarray(offset, offset + 512);
     if (header.every((byte) => byte === 0)) {
       break;

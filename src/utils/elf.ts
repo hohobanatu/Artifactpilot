@@ -1,4 +1,6 @@
 import { includesBytes, safeNumber, u16, u32, u64 } from './bytes.js';
+import { ensureDeadline } from './deadline.js';
+import { ArtifactPilotError } from '../errors.js';
 
 export interface ElfSection {
   name: string;
@@ -114,7 +116,7 @@ function glibcVersions(buffer: Uint8Array, sections: ElfSection[]): string[] {
   });
 }
 
-function parseElfUnsafe(buffer: Uint8Array): ElfInfo | null {
+function parseElfUnsafe(buffer: Uint8Array, deadline?: number): ElfInfo | null {
   if (buffer.byteLength < 16 || buffer[0] !== 0x7f || buffer[1] !== 0x45 || buffer[2] !== 0x4c || buffer[3] !== 0x46) {
     return null;
   }
@@ -136,6 +138,7 @@ function parseElfUnsafe(buffer: Uint8Array): ElfInfo | null {
   }
   const sections: ElfSection[] = [];
   for (let index = 0; index < table.count; index += 1) {
+    ensureDeadline(deadline);
     try {
       sections.push(sectionHeader(buffer, table.offset, table.entrySize, index, bits, littleEndian));
     } catch {
@@ -161,10 +164,11 @@ function parseElfUnsafe(buffer: Uint8Array): ElfInfo | null {
   };
 }
 
-export function parseElf(buffer: Uint8Array): ElfInfo | null {
+export function parseElf(buffer: Uint8Array, deadline?: number): ElfInfo | null {
   try {
-    return parseElfUnsafe(buffer);
-  } catch {
+    return parseElfUnsafe(buffer, deadline);
+  } catch (error) {
+    if (error instanceof ArtifactPilotError && error.code === 'timeout') throw error;
     return null;
   }
 }

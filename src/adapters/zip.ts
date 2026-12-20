@@ -1,9 +1,11 @@
 import { parseZip, readZipEntry, type ZipInfo } from '../utils/zip.js';
 import { extractReferences, resolveReference } from '../utils/references.js';
+import { ArtifactPilotError } from '../errors.js';
 import { makeCheck } from '../report.js';
 import { checkZip } from './apk.js';
 import type { AdapterInput, AdapterResult } from './types.js';
 import { adapterResult } from './types.js';
+import { ensureDeadline } from '../utils/deadline.js';
 
 export async function inspectZip(input: AdapterInput): Promise<AdapterResult> {
   const { subject, target } = input;
@@ -14,14 +16,15 @@ export async function inspectZip(input: AdapterInput): Promise<AdapterResult> {
   ];
   let info: ZipInfo;
   try {
-    info = parseZip(input.data, { maxEntries: 4096 });
+    info = parseZip(input.data, { maxEntries: 4096, deadline: input.deadline });
   } catch (error) {
+    if (error instanceof ArtifactPilotError && error.code === 'timeout') throw error;
     const code = error instanceof Error && 'code' in error ? String(error.code) : 'invalid_zip';
     const identity = makeCheck({ kind: 'zip', stage: 'identity', status: 'failed', reasonCode: code, scope: 'zip_container', target, subject, summary: 'ZIP container could not be parsed' });
     const structure = makeCheck({ kind: 'zip', stage: 'structure', status: 'failed', reasonCode: code, scope: 'zip_structure', target, subject, summary: 'ZIP structure is invalid' });
     return adapterResult([identity, structure], ['identity', 'structure'], [], limitations);
   }
-  const safety = checkZip(input.data, info, input.maxBytes);
+  const safety = checkZip(input.data, info, input.maxBytes, input.deadline);
   const identity = makeCheck({
     kind: 'zip', stage: 'identity', status: 'passed', reasonCode: 'zip_identity_present', scope: 'zip_directory', target, subject,
     summary: `ZIP with ${info.entries.length} entries`,
@@ -52,6 +55,7 @@ export async function inspectZip(input: AdapterInput): Promise<AdapterResult> {
       remote.push(...references.remote);
       const names = new Set(info.entries.map((entry) => entry.name));
       for (const reference of references.local) {
+        ensureDeadline(input.deadline);
         const resolved = resolveReference(index.name, reference);
         if (!resolved) {
           invalid.push(reference);
@@ -64,6 +68,7 @@ export async function inspectZip(input: AdapterInput): Promise<AdapterResult> {
         webReason = invalid.length > 0 ? 'unsafe_web_references' : 'missing_web_references';
       }
     } catch (error) {
+      if (error instanceof ArtifactPilotError && error.code === 'timeout') throw error;
       webStatus = 'blocked';
       webReason = error instanceof Error && 'code' in error ? String(error.code) : 'web_package_read_failed';
     }

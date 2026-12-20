@@ -161,6 +161,7 @@ export interface InspectOptions {
   summaryBytes?: number;
   now?: string;
   sourceDateEpoch?: string | number;
+  timeoutMs?: number;
 }
 
 export interface EvaluateRequest {

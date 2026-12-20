@@ -1,6 +1,7 @@
 import { inflateRawSync } from 'node:zlib';
 import { ascii, ensureRange, safeNumber, u16, u32, u64 } from './bytes.js';
 import { fail } from '../errors.js';
+import { ensureDeadline } from './deadline.js';
 
 export interface ZipEntry {
   name: string;
@@ -33,6 +34,7 @@ export interface ZipInfo {
 export interface ZipReadOptions {
   maxEntries?: number;
   maxOutputBytes?: number;
+  deadline?: number;
 }
 
 function findEocd(buffer: Uint8Array): number {
@@ -146,6 +148,7 @@ function detectApkSigningBlock(buffer: Uint8Array, centralOffset: number): boole
 
 export function parseZip(buffer: Uint8Array, options: ZipReadOptions = {}): ZipInfo {
   const maxEntries = options.maxEntries ?? 4096;
+  ensureDeadline(options.deadline);
   const eocdOffset = findEocd(buffer);
   const disk = u16(buffer, eocdOffset + 4, true);
   const centralDisk = u16(buffer, eocdOffset + 6, true);
@@ -175,6 +178,7 @@ export function parseZip(buffer: Uint8Array, options: ZipReadOptions = {}): ZipI
   const entries: ZipEntry[] = [];
   let cursor = actualCentralOffset;
   for (let index = 0; index < entriesTotal; index += 1) {
+    ensureDeadline(options.deadline);
     const parsed = parseCentralEntry(buffer, cursor);
     const entry = parsed.entry;
     entry.localOffset += offsetDelta;

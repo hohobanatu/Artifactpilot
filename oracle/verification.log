@@ -68,6 +68,8 @@ PASS cli cli:reproducible expected=true actual=true
 PASS cli cli:attestation-valid expected="passed" actual="passed"
 PASS cli cli:attestation-tampered expected="signature_verification_failed" actual="signature_verification_failed"
 PASS cli cli:bad-input expected=3 actual=3
+PASS cli cli:inspection-timeout expected=2 actual=2
+PASS cli cli:timeout-error expected="timeout" actual="timeout"
 PASS cli cli:jsonl-duplicate expected=true actual=true
 PASS cli cli:summary-budget expected=true actual=true
 PASS evidence-gates mutation:forged-runtime-pass expected=true actual=true

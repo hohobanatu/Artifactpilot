@@ -2,9 +2,11 @@ import { crc32 } from '../utils/crc32.js';
 import { parseManifest } from '../utils/axml.js';
 import { parseZip, readZipEntry, zipEntryKind, type ZipInfo } from '../utils/zip.js';
 import { collisionKey, safeArchivePath } from '../utils/paths.js';
+import { ArtifactPilotError } from '../errors.js';
 import { makeCheck } from '../report.js';
 import type { AdapterInput, AdapterResult } from './types.js';
 import { adapterResult } from './types.js';
+import { ensureDeadline } from '../utils/deadline.js';
 
 export interface ZipSafety {
   status: 'passed' | 'failed' | 'blocked';
@@ -17,11 +19,12 @@ export interface ZipSafety {
   totalUncompressed: number;
 }
 
-export function checkZip(buffer: Uint8Array, info: ZipInfo, maxBytes: number): ZipSafety {
+export function checkZip(buffer: Uint8Array, info: ZipInfo, maxBytes: number, deadline?: number): ZipSafety {
   const result: ZipSafety = { status: 'passed', reason: 'valid_zip_structure', unsafe: [], duplicates: [], collisions: [], corrupted: [], encrypted: 0, totalUncompressed: 0 };
   const seen = new Set<string>();
   const collisionSeen = new Map<string, string>();
   for (const entry of info.entries) {
+    ensureDeadline(deadline);
     const safe = safeArchivePath(entry.name);
     const kind = zipEntryKind(entry);
     if (safe.absolute || safe.traversal || kind === 'symlink' || kind === 'special') result.unsafe.push(entry.name);
@@ -83,21 +86,23 @@ export async function inspectApk(input: AdapterInput): Promise<AdapterResult> {
   ];
   let info: ZipInfo;
   try {
-    info = parseZip(input.data, { maxEntries: 4096 });
+    info = parseZip(input.data, { maxEntries: 4096, deadline: input.deadline });
   } catch (error) {
+    if (error instanceof ArtifactPilotError && error.code === 'timeout') throw error;
     const code = error instanceof Error && 'code' in error ? String(error.code) : 'invalid_apk';
     const identity = makeCheck({ kind: 'apk', stage: 'identity', status: 'failed', reasonCode: code, scope: 'apk_container', target, subject, summary: 'APK container could not be parsed' });
     const structure = makeCheck({ kind: 'apk', stage: 'structure', status: 'failed', reasonCode: code, scope: 'zip_structure', target, subject, summary: 'APK ZIP structure is invalid' });
     return adapterResult([identity, structure], ['identity', 'structure'], warnings, limitations);
   }
-  const safety = checkZip(input.data, info, input.maxBytes);
+  const safety = checkZip(input.data, info, input.maxBytes, input.deadline);
   const manifestEntry = info.entries.find((entry) => entry.name === 'AndroidManifest.xml');
   let manifest: ReturnType<typeof parseManifest> = null;
   let manifestError = '';
   if (manifestEntry) {
     try {
-      manifest = parseManifest(readZipEntry(input.data, info, manifestEntry, 16 * 1024 * 1024));
+      manifest = parseManifest(readZipEntry(input.data, info, manifestEntry, 16 * 1024 * 1024), input.deadline);
     } catch (error) {
+      if (error instanceof ArtifactPilotError && error.code === 'timeout') throw error;
       manifestError = error instanceof Error && 'code' in error ? String(error.code) : 'manifest_read_failed';
     }
   }

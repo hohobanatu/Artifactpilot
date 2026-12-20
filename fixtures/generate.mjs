@@ -383,6 +383,7 @@ export async function generateFixtures(root) {
   await write(root, 'encrypted.zip', zip([{ name: 'a.txt', data: 'hello', flags: 0x801 }]));
   await write(root, 'unsupported.zip', zip([{ name: 'a.txt', data: 'hello', method: 99 }]));
   await write(root, 'bomb.zip', zip([{ name: 'bomb.bin', data: Buffer.alloc(1024 * 1024), method: 8 }]));
+  await write(root, 'timeout.zip', zip([{ name: 'large.bin', data: Buffer.alloc(8 * 1024 * 1024, 1), method: 0 }]));
   await write(root, 'web-package.zip', zip([{ name: 'index.html', data: '<html><link rel="stylesheet" href="assets/app.css"></html>' }, { name: 'assets/app.css', data: 'body{}' }]));
   await write(root, 'web-missing.zip', zip([{ name: 'index.html', data: '<img src="missing.png">' }]));
   await write(root, 'unknown.bin', 'synthetic unknown bytes');

@@ -3,6 +3,7 @@ import { elfArchitecture, parseElf } from '../utils/elf.js';
 import { makeCheck } from '../report.js';
 import type { AdapterInput, AdapterResult } from './types.js';
 import { adapterResult } from './types.js';
+import { ensureDeadline } from '../utils/deadline.js';
 
 const squashfsMagics = [
   new TextEncoder().encode('hsqs'),
@@ -18,7 +19,8 @@ export async function inspectAppImage(input: AdapterInput): Promise<AdapterResul
     'FUSE execution and extracted execution are separate verification scopes.',
     'Filesystem indicators do not prove that the payload is safe or runnable.',
   ];
-  const info = parseElf(input.data);
+  ensureDeadline(input.deadline);
+  const info = parseElf(input.data, input.deadline);
   const aiMagic = input.data.byteLength > 10 && input.data[8] === 0x41 && input.data[9] === 0x49;
   const appImageText = includesBytes(input.data, new TextEncoder().encode('AppImage'), 0, Math.min(input.data.byteLength, 4096)) >= 0;
   const filesystemOffsets = squashfsMagics.map((magic) => includesBytes(input.data, magic)).filter((offset) => offset >= 0).sort((a, b) => a - b);

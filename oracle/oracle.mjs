@@ -280,6 +280,9 @@ async function main() {
   record('cli:attestation-tampered', 'cli', 'signature_verification_failed', tamperedAttestation.value.errorCode, tamperedAttestation, true);
   const bad = await cliJson(['inspect', file('does-not-exist')]);
   record('cli:bad-input', 'cli', 3, bad.code, bad, true);
+  const timeoutResult = await cliJson(['inspect', file('timeout.zip'), '--timeout-ms', '1']);
+  record('cli:inspection-timeout', 'cli', 2, timeoutResult.code, timeoutResult);
+  record('cli:timeout-error', 'cli', 'timeout', timeoutResult.value?.error?.code, timeoutResult);
   const jsonl = await cliJson(['jsonl'], `${JSON.stringify({ id: 'dup', command: 'doctor' })}\n${JSON.stringify({ id: 'dup', command: 'doctor' })}\n`);
   record('cli:jsonl-duplicate', 'cli', true, jsonl.stdout.includes('duplicate_request_id'), jsonl);
   const bounded = await cliJson(['inspect', file('valid.deb'), '--summary-bytes', '32']);

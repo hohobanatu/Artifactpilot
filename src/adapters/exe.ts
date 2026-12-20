@@ -1,7 +1,9 @@
 import { ascii, ensureRange, u16, u32 } from '../utils/bytes.js';
+import { ArtifactPilotError } from '../errors.js';
 import { makeCheck } from '../report.js';
 import type { AdapterInput, AdapterResult } from './types.js';
 import { adapterResult } from './types.js';
+import { ensureDeadline } from '../utils/deadline.js';
 
 interface PeInfo {
   machine: number;
@@ -34,7 +36,7 @@ function rvaToOffset(info: PeInfo, rva: number, dataLength: number): number | un
   return undefined;
 }
 
-function parsePe(data: Uint8Array): PeInfo {
+function parsePe(data: Uint8Array, deadline?: number): PeInfo {
   ensureRange(data, 0, 64, 'DOS header');
   if (data[0] !== 0x4d || data[1] !== 0x5a) throw Object.assign(new Error('Not a PE file'), { code: 'not_pe' });
   const peOffset = u32(data, 0x3c, true);
@@ -54,6 +56,7 @@ function parsePe(data: Uint8Array): PeInfo {
   const sections: PeInfo['sections'] = [];
   const sectionTable = optional + optionalSize;
   for (let index = 0; index < sectionCount; index += 1) {
+    ensureDeadline(deadline);
     const offset = sectionTable + index * 40;
     ensureRange(data, offset, 40, 'PE section header');
     sections.push({
@@ -75,6 +78,7 @@ function parsePe(data: Uint8Array): PeInfo {
     const start = rvaToOffset(info, imports.offset, data.byteLength);
     if (start !== undefined) {
       for (let index = 0; index < 256; index += 1) {
+        ensureDeadline(deadline);
         const descriptor = start + index * 20;
         if (descriptor + 20 > data.byteLength) break;
         const nameRva = u32(data, descriptor + 12, true);
@@ -107,8 +111,9 @@ export async function inspectExe(input: AdapterInput): Promise<AdapterResult> {
   ];
   let info: PeInfo;
   try {
-    info = parsePe(input.data);
+    info = parsePe(input.data, input.deadline);
   } catch (error) {
+    if (error instanceof ArtifactPilotError && error.code === 'timeout') throw error;
     const code = error instanceof Error && 'code' in error ? String(error.code) : 'invalid_pe';
     const identity = makeCheck({ kind: 'exe', stage: 'identity', status: 'failed', reasonCode: code, scope: 'pe_header', target, subject, summary: 'PE identity could not be parsed' });
     const structure = makeCheck({ kind: 'exe', stage: 'structure', status: 'failed', reasonCode: code, scope: 'pe_structure', target, subject, summary: 'PE structure is invalid' });

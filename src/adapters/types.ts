@@ -7,6 +7,7 @@ export interface AdapterInput {
   jobNonce: string;
   now: string;
   maxBytes: number;
+  deadline?: number;
   webFiles?: WebFile[];
   webUnsafe?: string[];
 }

@@ -3,6 +3,7 @@ import path from 'node:path';
 import { loadFile } from './subject.js';
 import { resolveTarget } from './targets.js';
 import { observationTime } from './utils/time.js';
+import { ensureDeadline } from './utils/deadline.js';
 import { finalizeReport, localEvent, remediationFor, reportId } from './report.js';
 import { inspectDeb } from './adapters/deb.js';
 import { inspectApk } from './adapters/apk.js';
@@ -18,12 +19,15 @@ export async function inspectArtifact(input: InspectOptions | string): Promise<A
   const options = typeof input === 'string' ? { path: input } : input;
   const maxBytes = options.maxBytes ?? 256 * 1024 * 1024;
   if (!Number.isSafeInteger(maxBytes) || maxBytes < 1) throw new Error('Invalid byte limit');
+  const timeoutMs = options.timeoutMs ?? 30000;
+  if (!Number.isSafeInteger(timeoutMs) || timeoutMs < 1) throw new Error('Invalid inspection timeout');
+  const deadline = Date.now() + timeoutMs;
   const target = resolveTarget(options.target);
   const absolutePath = path.resolve(options.path);
   const stat = await fs.lstat(absolutePath);
   let adapterInput: AdapterInput;
   if (stat.isDirectory()) {
-    const tree = await loadWebDirectory(options.path, maxBytes);
+    const tree = await loadWebDirectory(options.path, maxBytes, deadline);
     adapterInput = {
       subject: tree.subject,
       data: new Uint8Array(),
@@ -31,6 +35,7 @@ export async function inspectArtifact(input: InspectOptions | string): Promise<A
       jobNonce: options.jobNonce ?? `local:${tree.subject.sha256}`,
       now: observationTime(options.now, options.sourceDateEpoch),
       maxBytes,
+      deadline,
       webFiles: tree.files,
       webUnsafe: tree.unsafe,
     };
@@ -43,8 +48,10 @@ export async function inspectArtifact(input: InspectOptions | string): Promise<A
       jobNonce: options.jobNonce ?? `local:${loaded.subject.sha256}`,
       now: observationTime(options.now, options.sourceDateEpoch),
       maxBytes,
+      deadline,
     };
   }
+  ensureDeadline(deadline);
   let result;
   switch (adapterInput.subject.kind) {
     case 'deb': result = await inspectDeb(adapterInput); break;
@@ -55,6 +62,7 @@ export async function inspectArtifact(input: InspectOptions | string): Promise<A
     case 'web': result = await inspectWeb(adapterInput); break;
     default: result = await inspectUnknown(adapterInput);
   }
+  ensureDeadline(deadline);
   for (const check of result.checks) {
     if (result.requiredStages.includes(check.stage) && check.id.split(':').length === 2) check.required = true;
   }

@@ -4,7 +4,7 @@
 
 Audit scope: strict TypeScript source, CLI and JSONL request handling, binary parsers, evidence gates, executor interface, tests, oracle, benchmarks, documentation, dependencies, and release process. Baseline verification on Node v22.24.0 (Linux x64): 54/54 tests, 75/75 independent oracle checks, zero npm audit vulnerabilities, and no runtime dependencies or network calls in `src`.
 
-Enhanced verification on the same platform: 65/65 tests, 79/79 independent oracle checks, 500/500 seeded fuzz cases with zero unexpected exceptions, and zero survived evidence-gate mutations. Exact current values are recorded in `release/results.json`.
+Enhanced verification on the same platform: 67/67 tests, 81/81 independent oracle checks, 500/500 seeded fuzz cases with zero unexpected exceptions, and zero survived evidence-gate mutations. Exact current values are recorded in `release/results.json`.
 
 ## Findings and remediation
 
@@ -38,6 +38,16 @@ The order favors immediate parser safety, then supply-chain evidence, inventory,
 - [Android Zip Path Traversal guidance](https://developer.android.com/privacy-and-security/risks/zip-path-traversal): canonical path validation, traversal, and extraction risks.
 - [Reproducible Builds: SOURCE_DATE_EPOCH](https://reproducible-builds.org/docs/source-date-epoch/): standardized timestamps for reproducible output.
 - [gVisor documentation](https://gvisor.dev/): user-space kernel isolation and least-privilege sandbox guidance. No gVisor deployment is claimed by this repository.
+- [GitHub Actions Node.js CI documentation](https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-nodejs) and [setup-node](https://github.com/actions/setup-node): version-matrix CI pattern used by the new workflow.
+
+## Additional scoped enhancements
+
+Only two further changes were justified after the first enhancement round:
+
+1. **CI across Node 22 and 24 with release verification.** The workflow runs build, tests, independent oracle, fuzzing, dependency audit, release construction, and hash verification. This uses the official GitHub Actions Node setup pattern and does not add application dependencies.
+2. **Cooperative inspection deadlines.** `InspectOptions.timeoutMs` and `artifactpilot inspect --timeout-ms` bound parser work and return exit code 2 with a structured timeout error. Synchronous decompression remains bounded by output limits; hard CPU, memory, filesystem, and network isolation still requires the trusted executor.
+
+Additional provenance systems, keyless signing, network vulnerability matching, more archive decoders, browser/device executors, lint/coverage dependencies, and a real sandbox without an available trusted executor were deliberately rejected as redundant, risky, or outside the offline trust boundary.
 
 ## Remaining technical debt
 
