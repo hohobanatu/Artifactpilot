@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://artifactpilot.local/schemas/subject.schema.json",
+  "title": "ArtifactPilot subject",
+  "type": "object",
+  "required": ["path", "kind", "bytes", "sha256"],
+  "properties": {
+    "path": { "type": "string", "minLength": 1 },
+    "kind": { "enum": ["deb", "apk", "exe", "appimage", "zip", "web", "unknown"] },
+    "bytes": { "type": "integer", "minimum": 0 },
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "treeSha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "fileCount": { "type": "integer", "minimum": 0 }
+  },
+  "additionalProperties": false
+}

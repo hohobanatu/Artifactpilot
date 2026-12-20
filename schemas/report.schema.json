@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://artifactpilot.local/schemas/report.schema.json",
+  "title": "ArtifactPilot inspection or plan report",
+  "type": "object",
+  "required": ["schemaVersion", "type", "id", "subject", "target", "jobNonce", "checks", "requiredStages", "warnings", "remediation", "capabilitiesNeeded", "limitations", "evidence"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "type": { "enum": ["inspection", "plan"] },
+    "id": { "type": "string", "minLength": 1 },
+    "subject": { "$ref": "subject.schema.json" },
+    "target": {
+      "type": "object",
+      "required": ["id", "platform", "architecture"],
+      "properties": { "id": { "type": "string" }, "platform": { "type": "string" }, "architecture": { "type": "string" }, "description": { "type": "string" } },
+      "additionalProperties": false
+    },
+    "jobNonce": { "type": "string", "minLength": 1 },
+    "checks": { "type": "array", "items": { "$ref": "check.schema.json" } },
+    "requiredStages": { "type": "array", "items": { "enum": ["identity", "structure", "dependencies", "install", "launch", "smoke", "uninstall"] }, "uniqueItems": true },
+    "warnings": { "type": "array", "items": { "type": "string" } },
+    "remediation": { "type": "array", "items": { "type": "string" } },
+    "capabilitiesNeeded": { "type": "array", "items": { "type": "string" } },
+    "limitations": { "type": "array", "items": { "type": "string" } },
+    "evidence": { "type": "array", "items": { "$ref": "evidence.schema.json" } },
+    "steps": { "type": "array", "items": { "type": "object" } },
+    "agentSummary": { "type": "object" }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://artifactpilot.local/schemas/evidence.schema.json",
+  "title": "ArtifactPilot evidence event",
+  "type": "object",
+  "required": ["id", "sequence", "source", "checkId", "stage", "targetId", "subjectSha256", "jobNonce", "tool", "status", "reasonCode", "observedAt", "summary", "fake"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "sequence": { "type": "integer", "minimum": 1 },
+    "source": { "enum": ["local_inspection", "trusted_host_observation", "imported_claim"] },
+    "checkId": { "type": "string", "minLength": 1 },
+    "stage": { "enum": ["identity", "structure", "dependencies", "install", "launch", "smoke", "uninstall"] },
+    "targetId": { "type": "string", "minLength": 1 },
+    "subjectSha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "jobNonce": { "type": "string", "minLength": 1 },
+    "tool": {
+      "type": "object",
+      "required": ["name", "version"],
+      "properties": { "name": { "type": "string" }, "version": { "type": "string" } },
+      "additionalProperties": false
+    },
+    "status": { "enum": ["passed", "failed", "blocked", "unknown", "stale", "not_applicable"] },
+    "reasonCode": { "type": "string", "minLength": 1 },
+    "observedAt": { "type": "string", "format": "date-time" },
+    "summary": { "type": "string" },
+    "fake": { "type": "boolean" }
+  },
+  "additionalProperties": false
+}

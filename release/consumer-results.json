@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "esm": "passed",
+  "cli": "passed",
+  "types": "passed",
+  "npmPack": "passed",
+  "distWithoutRecompiling": "passed",
+  "node": "v22.24.0",
+  "platform": "linux"
+}

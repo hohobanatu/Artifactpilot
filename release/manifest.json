@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "files": {
+    "ArtifactPilot-v1.0.0-source.zip": {
+      "sha256": "939dfad108054ef0132ff91e2bcec919173c2c4436c24ad18487064669a70eca"
+    },
+    "ArtifactPilot-v1.0.0-dist.zip": {
+      "sha256": "d4189813e31b9f36c26d05c57e3819a0411134c3fa24b6ec7d93fa01574454cd"
+    },
+    "ArtifactPilot-v1.0.0-evidence.zip": {
+      "sha256": "c872febbf9fa3c7e47f5af8acc86d0ddb9e27bfa1616be0c17d25d43912d7c77"
+    },
+    "results.json": {
+      "sha256": "5642eefcd0f06bba6a51edf75fa1692200914603665d3dcb48fbdacdacce8718"
+    },
+    "verification.log": {
+      "sha256": "dc5bb15453efbe90bbc03584a4072065593ac2fb6298535a7715815769090c72"
+    },
+    "consumer-results.json": {
+      "sha256": "cce89976d318334b42f83fefce78d9758413aa3dcdb8c3cc1de608cc57311b23"
+    },
+    "clean-verification.log": {
+      "sha256": "f06715f477362c18ee950cc862254234ace733987865bb84df0564cd36eaeb95"
+    }
+  }
+}

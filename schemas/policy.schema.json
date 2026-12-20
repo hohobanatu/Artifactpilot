@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://artifactpilot.local/schemas/policy.schema.json",
+  "title": "ArtifactPilot explicit acceptance policy",
+  "type": "object",
+  "required": ["schemaVersion", "id", "requiredStages", "allowNotApplicable", "requireTrustedRuntime"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "id": { "type": "string", "minLength": 1 },
+    "requiredStages": { "type": "array", "minItems": 1, "items": { "enum": ["identity", "structure", "dependencies", "install", "launch", "smoke", "uninstall"] }, "uniqueItems": true },
+    "allowNotApplicable": { "type": "boolean" },
+    "requireTrustedRuntime": { "const": true }
+  },
+  "additionalProperties": false
+}
